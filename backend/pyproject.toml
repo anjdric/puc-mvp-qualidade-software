@@ -1,0 +1,8 @@
+# Padrão de código do back-end. Rodo `ruff check .` e `ruff format .` antes de cada commit.
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/W: estilo PEP 8 | F: erros | I: ordem dos imports | B: armadilhas comuns | UP: sintaxe moderna | SIM: simplificações
+select = ["E", "W", "F", "I", "B", "UP", "SIM"]

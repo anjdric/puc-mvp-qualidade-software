@@ -1,0 +1,25 @@
+# Dependências do back-end, com versões fixadas para o ambiente ser reproduzível.
+# Python 3.12 ou superior.
+
+# API
+flask==3.1.3
+flask-openapi3[swagger,redoc,rapidoc]==4.3.2
+flask-cors==6.0.5
+pydantic==2.13.5
+python-dotenv==1.2.3
+
+# Persistência
+flask-sqlalchemy==3.1.1
+sqlalchemy==2.1.10
+
+# Modelo de machine learning
+# O scikit-learn precisa ser a MESMA versão usada para exportar o modelo
+# (registrada em credito_api/ml/artefatos/modelo_credito.metadata.json).
+scikit-learn==1.9.1
+pandas==3.0.5
+numpy==2.5.3
+joblib==1.6.0
+
+# Testes e qualidade de código
+pytest==9.1.1
+ruff==0.16.9

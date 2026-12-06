@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+
+# Configuração local e segredos
+.env
+
+# Banco local da API
+backend/instance/
+
+# Front-end
+node_modules/
+frontend/dist/
+frontend/.env.local
+
+# Notebook
+.ipynb_checkpoints/
+
+# IDE e sistema
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,125 @@
+{
+  "nome": "modelo_credito",
+  "versao": "1.0.0",
+  "gerado_em": "2026-12-06T23:49:53+00:00",
+  "algoritmo": "SVM",
+  "hiperparametros": {
+    "C": "0.5",
+    "gamma": "0.01",
+    "kernel": "rbf",
+    "escala": "StandardScaler"
+  },
+  "scikit_learn": "1.9.1",
+  "sha256": "135423d705b64c40417de1ee2a78b4a54378c2df30d8e3237bcba11db9a487b5",
+  "dataset": "https://archive.ics.uci.edu/ml/machine-learning-databases/statlog/german/german.data",
+  "classes": {
+    "0": "bom_pagador",
+    "1": "mau_pagador"
+  },
+  "features_numericas": [
+    "duracao_meses",
+    "valor_credito",
+    "taxa_parcela",
+    "tempo_residencia",
+    "idade",
+    "qtd_creditos",
+    "qtd_dependentes"
+  ],
+  "features_categoricas": [
+    "status_conta",
+    "historico_credito",
+    "finalidade",
+    "poupanca",
+    "tempo_emprego",
+    "outros_devedores",
+    "patrimonio",
+    "outros_parcelamentos",
+    "moradia",
+    "profissao"
+  ],
+  "categorias": {
+    "status_conta": [
+      "acima_200",
+      "ate_200",
+      "negativo",
+      "sem_conta"
+    ],
+    "historico_credito": [
+      "atrasos_passados",
+      "conta_critica",
+      "em_dia",
+      "pagos_neste_banco",
+      "sem_creditos_ou_todos_pagos"
+    ],
+    "finalidade": [
+      "carro_novo",
+      "carro_usado",
+      "educacao",
+      "eletrodomesticos",
+      "moveis_equipamentos",
+      "negocios",
+      "outros",
+      "radio_tv",
+      "reformas",
+      "requalificacao"
+    ],
+    "poupanca": [
+      "100_a_500",
+      "500_a_1000",
+      "acima_1000",
+      "ate_100",
+      "desconhecida_ou_sem"
+    ],
+    "tempo_emprego": [
+      "1_a_4_anos",
+      "4_a_7_anos",
+      "7_anos_ou_mais",
+      "desempregado",
+      "menos_1_ano"
+    ],
+    "outros_devedores": [
+      "co_solicitante",
+      "fiador",
+      "nenhum"
+    ],
+    "patrimonio": [
+      "carro_ou_outros",
+      "imovel",
+      "poupanca_seguro_vida",
+      "sem_patrimonio"
+    ],
+    "outros_parcelamentos": [
+      "banco",
+      "lojas",
+      "nenhum"
+    ],
+    "moradia": [
+      "aluguel",
+      "gratuita",
+      "propria"
+    ],
+    "profissao": [
+      "alta_qualificacao",
+      "nao_qualificado_nao_residente",
+      "nao_qualificado_residente",
+      "qualificado"
+    ]
+  },
+  "atributos_removidos": [
+    "sexo_estado_civil",
+    "trabalhador_estrangeiro",
+    "telefone"
+  ],
+  "metricas_teste": {
+    "acuracia": 0.74,
+    "acuracia_balanceada": 0.7571,
+    "recall_bom_pagador": 0.7143,
+    "recall_mau_pagador": 0.8,
+    "f1_mau_pagador": 0.6486
+  },
+  "criterios_aceite": {
+    "recall_mau_pagador": 0.7,
+    "recall_bom_pagador": 0.65,
+    "acuracia_balanceada": 0.7
+  }
+}

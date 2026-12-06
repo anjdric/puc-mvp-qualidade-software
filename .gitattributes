@@ -1,0 +1,5 @@
+# Normalizo fim de linha para LF no repositório, evitando diffs falsos entre Windows e Linux.
+* text=auto eol=lf
+*.joblib binary
+*.png binary
+*.jpg binary
