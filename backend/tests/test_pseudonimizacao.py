@@ -1,3 +1,5 @@
+import pytest
+
 from credito_api.seguranca.pseudonimizacao import Pseudonimizador
 
 pseudonimizador = Pseudonimizador("chave-de-teste-com-mais-de-32-caracteres")
@@ -18,5 +20,16 @@ def test_chaves_diferentes_geram_pseudonimos_diferentes():
     assert outro.pseudonimo("Maria") != pseudonimizador.pseudonimo("Maria")
 
 
-def test_iniciais():
-    assert Pseudonimizador.iniciais("Paulo Cesar Luna") == "P. C. L."
+@pytest.mark.parametrize(
+    ("nome", "esperado"),
+    [
+        ("Paulo Vitor", "Paulo V."),
+        ("Paulo Cesar Luna", "Paulo C. L."),
+        ("Maria da Silva", "Maria S."),
+        ("João dos Santos e Souza", "João S. S."),
+        ("ana  de  oliveira", "Ana O."),
+        ("Paulo", "Paulo"),
+    ],
+)
+def test_nome_abreviado_mantem_o_primeiro_nome_e_abrevia_o_resto(nome, esperado):
+    assert Pseudonimizador.nome_abreviado(nome) == esperado

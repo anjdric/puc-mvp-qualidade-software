@@ -11,13 +11,13 @@ def test_criar_analise_retorna_classificacao(cliente_http, analise_valida):
     assert resposta.status_code == 201
     corpo = resposta.get_json()
     assert corpo["rotulo"] in ("bom_pagador", "mau_pagador")
-    assert corpo["cliente_iniciais"] == "M. D. S."
+    assert corpo["cliente_nome_abreviado"] == "Maria S."
     assert corpo["versao_modelo"] == "1.0.0"
 
 
-def test_nome_do_cliente_nao_e_armazenado_nem_devolvido(cliente_http, analise_valida):
+def test_nome_completo_do_cliente_nao_e_armazenado_nem_devolvido(cliente_http, analise_valida):
     corpo = cliente_http.post(URL, json=analise_valida).get_json()
-    assert "Maria" not in str(corpo)
+    assert "Silva" not in str(corpo)
     assert "nome_cliente" not in corpo["dados_cliente"]
 
 

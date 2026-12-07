@@ -107,7 +107,7 @@ export function FormularioAnalise({ aoEnviar, enviando }) {
           <label htmlFor="campo-nome_cliente">Nome do cliente</label>
           <InfoCampo
             id="campo-nome_cliente"
-            texto="Usado só para identificar a análise na tela. Não entra no modelo e não é gravado: viram as iniciais e um pseudônimo HMAC."
+            texto="Usado só para identificar a análise na tela. Não entra no modelo e o nome completo não é gravado: viram o primeiro nome com as iniciais do resto (ex.: Maria S.) e um pseudônimo HMAC."
           />
         </div>
         <input
@@ -126,7 +126,7 @@ export function FormularioAnalise({ aoEnviar, enviando }) {
           </small>
         )}
         <small id="ajuda-nome" className="campo__ajuda">
-          O nome não é armazenado: a API guarda só as iniciais e um pseudônimo.
+          O nome completo não é armazenado: a API guarda só o primeiro nome com as iniciais do resto (ex.: Maria S.) e um pseudônimo.
         </small>
       </div>
 

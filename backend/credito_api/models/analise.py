@@ -21,7 +21,7 @@ class Analise(db.Model):
 
     # Identificação do cliente sem dado pessoal direto (veja seguranca/pseudonimizacao.py).
     cliente_pseudonimo: Mapped[str] = mapped_column(String(64), index=True)
-    cliente_iniciais: Mapped[str] = mapped_column(String(40))
+    cliente_nome_abreviado: Mapped[str] = mapped_column(String(100))
 
     # Guardo as features como JSON: são exatamente o contrato de entrada do modelo,
     # e assim a tabela não precisa mudar se o modelo passar a usar outras features.

@@ -9,7 +9,7 @@
 import { CAMPOS_NUMERICOS, CAMPOS_SELECAO } from "../constants/camposCliente";
 
 // Mesma regra do back-end: só letras (com acento), separadas por espaço, hífen ou apóstrofo.
-// O campo é o nome de uma pessoa; dele saem as iniciais e o pseudônimo gravados na análise.
+// O campo é o nome de uma pessoa; dele saem o nome abreviado e o pseudônimo gravados na análise.
 const PADRAO_NOME = /^\p{L}+(?:[ '-]\p{L}+)*$/u;
 
 export const MENSAGEM_NOME = "Use só letras, sem números ou símbolos (ex.: Maria da Silva).";

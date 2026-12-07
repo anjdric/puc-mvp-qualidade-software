@@ -40,7 +40,7 @@ class AnaliseService:
 
         analise = Analise(
             cliente_pseudonimo=self._pseudonimizador.pseudonimo(nome_cliente),
-            cliente_iniciais=self._pseudonimizador.iniciais(nome_cliente),
+            cliente_nome_abreviado=self._pseudonimizador.nome_abreviado(nome_cliente),
             dados_cliente=dados_cliente,
             classe=predicao.classe,
             rotulo=predicao.rotulo,

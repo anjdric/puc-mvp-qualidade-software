@@ -17,7 +17,7 @@ export function ResultadoAnalise({ analise }) {
   return (
     <section className={`cartao resultado resultado--${analise.rotulo}`} aria-live="polite">
       <h2>Resultado</h2>
-      <p className="resultado__cliente">Cliente {analise.cliente_iniciais}</p>
+      <p className="resultado__cliente">Cliente {analise.cliente_nome_abreviado}</p>
       <p className="resultado__titulo">{titulo}</p>
       <p>{descricao}</p>
       <div className="resultado__confianca">

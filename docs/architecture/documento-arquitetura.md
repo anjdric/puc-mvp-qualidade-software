@@ -82,7 +82,7 @@ Os três cenários são verificados por `backend/tests/test_desempenho_modelo.py
 |---|---|
 | Funcional | Registrar cada análise e permitir listar, consultar e remover |
 | Funcional | Exibir a versão e as métricas do modelo em uso |
-| Segurança | Não armazenar o nome do cliente (pseudônimo e iniciais) |
+| Segurança | Não armazenar o nome completo do cliente (pseudônimo e nome abreviado: primeiro nome e iniciais) |
 | Segurança | Rejeitar qualquer valor fora do contrato antes de chegar ao modelo |
 | Segurança | Não usar no modelo atributos que não medem a capacidade de pagar (sexo e estado civil, nacionalidade e telefone) |
 | Qualidade | Impedir a implantação de um modelo abaixo dos critérios de aceitação |
@@ -259,7 +259,7 @@ Dados de crédito são dados pessoais: combinados, identificam uma pessoa e afet
 
 | Prática | Implementação |
 |---|---|
-| Pseudonimização | O nome vira um HMAC-SHA256 com chave secreta, mais as iniciais; o nome nunca é gravado ([ADR-008](ADR-008-pseudonimizacao.md)) |
+| Pseudonimização | O nome vira um HMAC-SHA256 com chave secreta, mais o primeiro nome com as iniciais do resto ("Maria S."); o nome completo nunca é gravado ([ADR-008](ADR-008-pseudonimizacao.md)) |
 | Validação estrita de entrada | Schemas pydantic com tipos, intervalos, categorias permitidas, padrão para o nome e `extra="forbid"` |
 | Segredos fora do código | Chave em `.env` (no `.gitignore`); a API não sobe sem uma chave de pelo menos 32 caracteres |
 | Erros sem eco de dados | Erros de validação devolvem só o campo e o motivo, nunca o valor enviado |

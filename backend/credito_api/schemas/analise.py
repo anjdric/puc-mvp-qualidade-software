@@ -83,7 +83,7 @@ class AnaliseEntrada(DadosCliente):
         min_length=2,
         max_length=100,
         pattern=r"^[^\W\d_]+(?:[ '\-][^\W\d_]+)*$",
-        description="Nome do cliente. Não é armazenado: vira pseudônimo e iniciais",
+        description="Nome do cliente. Não é armazenado: vira pseudônimo e nome abreviado",
         examples=["Maria da Silva"],
     )
 
@@ -101,7 +101,7 @@ class AnaliseResposta(BaseModel):
 
     id: int = Field(description="Identificador da análise", examples=[1])
     criada_em: datetime = Field(description="Data e hora da análise (UTC)")
-    cliente_iniciais: str = Field(description="Iniciais do cliente", examples=["M. D. S."])
+    cliente_nome_abreviado: str = Field(description="Primeiro nome e iniciais do resto do nome", examples=["Maria S."])
     dados_cliente: DadosCliente
     classe: int = Field(description="0 = bom pagador (baixo risco), 1 = mau pagador (alto risco)", examples=[0])
     rotulo: str = Field(description="Rótulo da classe prevista", examples=["bom_pagador"])

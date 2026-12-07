@@ -31,7 +31,7 @@ export function HistoricoAnalises({ analises, aoRemover }) {
               {analises.map((analise) => (
                 <tr key={analise.id}>
                   <td>{formatadorData.format(new Date(analise.criada_em))}</td>
-                  <td>{analise.cliente_iniciais}</td>
+                  <td>{analise.cliente_nome_abreviado}</td>
                   <td>{CAMPOS_SELECAO.finalidade.opcoes[analise.dados_cliente.finalidade]}</td>
                   <td>{formatadorValor.format(analise.dados_cliente.valor_credito)}</td>
                   <td>
@@ -45,7 +45,7 @@ export function HistoricoAnalises({ analises, aoRemover }) {
                       type="button"
                       className="botao botao--texto"
                       onClick={() => aoRemover(analise.id)}
-                      aria-label={`Remover análise de ${analise.cliente_iniciais}`}
+                      aria-label={`Remover análise de ${analise.cliente_nome_abreviado}`}
                     >
                       Remover
                     </button>

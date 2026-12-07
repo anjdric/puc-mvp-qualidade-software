@@ -10,7 +10,7 @@ O analista precisa identificar a análise de um cliente, mas o nome não é nece
 
 ### D1. Pseudonimizar o cliente com HMAC-SHA256
 
-- A API recebe o nome, mas **não o armazena**. Grava um **pseudônimo HMAC-SHA256** do nome normalizado (sem acento, minúsculo) e as **iniciais** para exibição.
+- A API recebe o nome, mas **não o armazena**. Grava um **pseudônimo HMAC-SHA256** do nome normalizado (sem acento, minúsculo) e um **nome abreviado** para exibição: o primeiro nome inteiro e as iniciais do resto ("Paulo Cesar Luna" vira "Paulo C. L."; "Maria da Silva" vira "Maria S.", porque as partículas da, de, do, das, dos e "e" não viram inicial).
 - A chave do HMAC vem da variável de ambiente `CHAVE_PSEUDONIMIZACAO`, com no mínimo 32 caracteres. Sem ela, a API não sobe.
 - Logs e respostas de erro não contêm dados pessoais.
 

@@ -39,7 +39,8 @@ INFO = Info(
         "MVP da sprint **Qualidade de Software, Segurança e Sistemas Inteligentes** (PUC-Rio).\n\n"
         "A API carrega um modelo de machine learning (SVM treinado no dataset German Credit da UCI) "
         "e classifica o risco de crédito de um cliente como **bom pagador** ou **mau pagador**.\n\n"
-        "Por segurança, o nome do cliente não é armazenado: ele vira um pseudônimo HMAC-SHA256 e as iniciais."
+        "Por segurança, o nome do cliente não é armazenado: ele vira um pseudônimo HMAC-SHA256 "
+        "e um nome abreviado (primeiro nome e iniciais)."
     ),
 )
 

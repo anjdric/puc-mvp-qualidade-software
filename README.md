@@ -228,7 +228,7 @@ Fica em `backend/instance/analises.sqlite3` e é criado automaticamente na prime
 
 | Tabela | Conteúdo |
 |---|---|
-| `analises` | Cada análise: iniciais e pseudônimo do cliente (nunca o nome), dados enviados ao modelo, resultado, confiança e versão do modelo |
+| `analises` | Cada análise: nome abreviado (primeiro nome e iniciais do resto) e pseudônimo do cliente (nunca o nome completo), dados enviados ao modelo, resultado, confiança e versão do modelo |
 | `cotacoes` | Cotação usada para converter DM em real: taxa fixa DM/euro, cotação do euro em reais, data e fonte |
 
 ### Estrutura do back-end
@@ -274,7 +274,7 @@ Fica em `backend/instance/analises.sqlite3` e é criado automaticamente na prime
 
 #### 📂 `backend/credito_api/models/` (tabelas)
 
-- 📄 **analise.py**: tabela `analises` (iniciais, pseudônimo, dados enviados, resultado, confiança, versão do modelo).
+- 📄 **analise.py**: tabela `analises` (nome abreviado, pseudônimo, dados enviados, resultado, confiança, versão do modelo).
 - 📄 **cotacao.py**: tabela `cotacoes` (taxa DM/euro, euro em reais, data e fonte).
 
 #### 📂 `backend/credito_api/ml/` (modelo)
@@ -284,7 +284,7 @@ Fica em `backend/instance/analises.sqlite3` e é criado automaticamente na prime
 
 #### 📂 `backend/credito_api/seguranca/`
 
-- 📄 **pseudonimizacao.py**: HMAC-SHA256 do nome normalizado e geração das iniciais.
+- 📄 **pseudonimizacao.py**: HMAC-SHA256 do nome normalizado e geração do nome abreviado (primeiro nome e iniciais do resto).
 
 #### 📂 `backend/tests/`
 
@@ -325,7 +325,7 @@ O modelo fica embarcado no back-end, como o enunciado pede. A aplicação não t
   - **Sexo e estado civil** (um único atributo no dataset): são condições pessoais e não medem a capacidade de pagar. Mantê-los permitiria tratar de forma diferente clientes com o mesmo histórico financeiro (LGPD, art. 6º, IX, não discriminação).
   - **Nacionalidade** (trabalhador estrangeiro): indica a origem do cliente, não o seu comportamento financeiro (LGPD, art. 6º, IX).
   - **Telefone**: só indica se há telefone registrado no nome do cliente; não tem relação com o risco e seria um dado coletado sem necessidade (LGPD, art. 6º, III).
-- **Pseudonimização:** o nome do cliente vira um HMAC-SHA256 com chave secreta e as iniciais; o nome nunca é gravado.
+- **Pseudonimização:** o nome do cliente vira um HMAC-SHA256 com chave secreta e um nome abreviado ("Paulo Cesar Luna" vira "Paulo C. L."); o nome completo nunca é gravado.
 - **Validação estrita:** a API rejeita campo desconhecido, valor fora da faixa e categoria inválida, e o erro não devolve os dados enviados.
 - **Integridade do modelo:** o hash SHA-256 do artefato é conferido antes de carregar.
 
@@ -371,7 +371,7 @@ Para apontar para outra API, copie `.env.example` para `.env.local` e ajuste `VI
 
 1. Com o back-end e o front-end rodando, abra http://localhost:5173.
 2. Leia a área **Sobre os dados**, que explica o dataset e por que os valores estão em DM (marcos alemães).
-3. Informe o nome do cliente, só com letras (ex.: Maria da Silva). Ele não é gravado: a API guarda só as iniciais e um pseudônimo.
+3. Informe o nome do cliente, só com letras (ex.: Maria da Silva). Ele não é gravado por inteiro: a API guarda só o primeiro nome com as iniciais do resto (Maria S.) e um pseudônimo.
 4. Preencha o empréstimo, a situação financeira e o perfil. Cada campo tem um ícone **ⓘ** com a explicação; os valores padrão são os do perfil mais comum da base.
 5. Clique em **Analisar risco**. Se algum campo estiver errado, aparece um aviso no canto da tela com a lista das pendências; os campos ficam marcados em vermelho e a página vai até o primeiro. O resultado mostra **Baixo risco** ou **Alto risco** e a confiança do modelo.
 6. A análise vai para o **Histórico**, onde pode ser removida. Ao lado ficam o **Modelo em uso** e a tabela **DM em reais**, com a cotação usada e a data.

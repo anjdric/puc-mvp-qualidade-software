@@ -38,7 +38,8 @@ def criar_analise(body: AnaliseEntrada):
     """Envio os dados do cliente ao modelo e registro a análise.
 
     Os valores em dinheiro vão em marcos alemães (DM), a moeda do dataset.
-    O nome do cliente não é armazenado: ele vira um pseudônimo HMAC e as iniciais.
+    O nome do cliente não é armazenado: ele vira um pseudônimo HMAC e o nome abreviado
+    (primeiro nome e iniciais, como "Maria S.").
     Campos fora das faixas ou das categorias aceitas, ou campos desconhecidos,
     recebem 422 com a lista dos erros.
     """
@@ -50,7 +51,7 @@ def criar_analise(body: AnaliseEntrada):
 def listar_analises():
     """Devolvo as análises da mais recente para a mais antiga.
 
-    Cada item traz só as iniciais do cliente, nunca o nome.
+    Cada item traz só o nome abreviado do cliente, nunca o nome completo.
     """
     analises = _servico().listar()
     resposta = ListaAnalisesResposta(

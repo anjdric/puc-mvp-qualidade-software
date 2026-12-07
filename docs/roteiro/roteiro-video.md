@@ -47,7 +47,7 @@ Os campos não citados ficam com o valor que a tela já traz.
 
 **Tela:** notebook, seção **3 - Preparação dos dados e minimização (segurança)**, na tabela de atributos removidos.
 
-> Também tirei do modelo sexo e estado civil, nacionalidade e telefone, que não medem a capacidade de pagar, e a API não grava o nome do cliente, só as iniciais e um pseudônimo.
+> Também tirei do modelo sexo e estado civil, nacionalidade e telefone, que não medem a capacidade de pagar, e a API não grava o nome completo do cliente, só o primeiro nome com as iniciais do resto e um pseudônimo.
 
 ### 6. Aplicação rodando (1:42 a 2:12)
 
