@@ -2,10 +2,10 @@
  * Componente raiz: monta a página e liga os hooks aos componentes de apresentação.
  * Nenhum componente abaixo daqui chama a API diretamente.
  */
+import { AvisoFlutuante } from "./components/AvisoFlutuante";
 import { Cabecalho } from "./components/Cabecalho";
 import { FormularioAnalise } from "./components/FormularioAnalise";
 import { HistoricoAnalises } from "./components/HistoricoAnalises";
-import { MensagemErro } from "./components/MensagemErro";
 import { PainelModelo } from "./components/PainelModelo";
 import { ResultadoAnalise } from "./components/ResultadoAnalise";
 import { Rodape } from "./components/Rodape";
@@ -16,7 +16,7 @@ import { useConversaoDm } from "./hooks/useConversaoDm";
 import { useModelo } from "./hooks/useModelo";
 
 export default function App() {
-  const { analises, ultimaAnalise, enviando, erro, analisar, remover } = useAnalises();
+  const { analises, ultimaAnalise, enviando, erro, analisar, remover, limparErro } = useAnalises();
   const modelo = useModelo();
   const conversao = useConversaoDm();
 
@@ -24,7 +24,11 @@ export default function App() {
     <>
       <Cabecalho />
       <main className="conteudo">
-        <MensagemErro mensagem={erro} />
+        {erro && (
+          <AvisoFlutuante titulo="Não foi possível concluir" aoFechar={limparErro}>
+            <p>{erro.message}</p>
+          </AvisoFlutuante>
+        )}
         <SobreDataset />
         <div className="conteudo__colunas">
           <FormularioAnalise aoEnviar={analisar} enviando={enviando} />

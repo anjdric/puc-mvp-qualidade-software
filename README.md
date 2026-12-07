@@ -371,9 +371,9 @@ Para apontar para outra API, copie `.env.example` para `.env.local` e ajuste `VI
 
 1. Com o back-end e o front-end rodando, abra http://localhost:5173.
 2. Leia a área **Sobre os dados**, que explica o dataset e por que os valores estão em DM (marcos alemães).
-3. Informe o nome do cliente. Ele não é gravado: a API guarda só as iniciais e um pseudônimo.
+3. Informe o nome do cliente, só com letras (ex.: Maria da Silva). Ele não é gravado: a API guarda só as iniciais e um pseudônimo.
 4. Preencha o empréstimo, a situação financeira e o perfil. Cada campo tem um ícone **ⓘ** com a explicação; os valores padrão são os do perfil mais comum da base.
-5. Clique em **Analisar risco**. O resultado mostra **Baixo risco** ou **Alto risco** e a confiança do modelo.
+5. Clique em **Analisar risco**. Se algum campo estiver errado, aparece um aviso no canto da tela com a lista das pendências; os campos ficam marcados em vermelho e a página vai até o primeiro. O resultado mostra **Baixo risco** ou **Alto risco** e a confiança do modelo.
 6. A análise vai para o **Histórico**, onde pode ser removida. Ao lado ficam o **Modelo em uso** e a tabela **DM em reais**, com a cotação usada e a data.
 
 ### Estrutura do front-end
@@ -391,17 +391,18 @@ Para apontar para outra API, copie `.env.example` para `.env.local` e ajuste `VI
 - 📁 **components/**:
   - 📄 **Cabecalho.jsx**: banner PUC-Rio MVP com a sprint e o nome do sistema.
   - 📄 **SobreDataset.jsx**: explicação do dataset German Credit e por que os valores estão em DM.
-  - 📄 **FormularioAnalise.jsx**: formulário em três seções (empréstimo, situação financeira, perfil).
+  - 📄 **FormularioAnalise.jsx**: formulário em três seções (empréstimo, situação financeira, perfil); valida antes de enviar e marca os campos com pendência.
   - 📄 **Campo.jsx**: um campo numérico ou de seleção, montado pela configuração.
   - 📄 **InfoCampo.jsx**: ícone ⓘ com a explicação do campo (mouse ou teclado).
   - 📄 **ResultadoAnalise.jsx**: resultado da última análise, com a confiança.
   - 📄 **PainelModelo.jsx**: modelo em uso e suas métricas.
   - 📄 **TabelaConversao.jsx**: valores de referência em DM e o equivalente em reais.
   - 📄 **HistoricoAnalises.jsx**: tabela das análises, com remoção.
-  - 📄 **MensagemErro.jsx**: aviso de erro acessível.
+  - 📄 **AvisoFlutuante.jsx**: aviso fixo no canto da tela (toast) com as pendências do formulário ou erros da API; cada pendência leva ao campo.
   - 📄 **Rodape.jsx**: rodapé fixo com autor, contato e curso.
 - 📁 **hooks/**: `useAnalises.js` (criar, listar, remover), `useModelo.js` e `useConversaoDm.js`.
 - 📁 **services/**: `apiClient.js` (fetch, URL base, erros), `analiseService.js` e `referenciaService.js` (uma função por rota).
+- 📁 **validacao/**: `validarAnalise.js`, as mesmas regras do schema da API, com mensagens em português e o rótulo de cada campo.
 - 📁 **constants/**: `camposCliente.js` (rótulos, explicações, limites e valores padrão de cada campo) e `autoria.js` (autor, contato, curso).
 - 📁 **styles/**: `global.css`, identidade visual em azul-marinho e dourado.
 - 📁 **assets/**: imagem de fundo do cabeçalho.

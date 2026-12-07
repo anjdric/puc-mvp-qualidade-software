@@ -21,12 +21,14 @@ export function useAnalises() {
     analiseService
       .listar()
       .then((resposta) => ativo && setAnalises(resposta.analises))
-      .catch((falha) => ativo && setErro(falha.message));
+      .catch((falha) => ativo && setErro(falha));
     return () => {
       ativo = false;
     };
   }, []);
 
+  // Devolvo o resultado para o formulário: em erro de validação (422) ele
+  // precisa da lista de campos para marcar cada um na tela.
   async function analisar(dados) {
     setEnviando(true);
     setErro(null);
@@ -34,10 +36,14 @@ export function useAnalises() {
       const analise = await analiseService.criar(dados);
       setUltimaAnalise(analise);
       setAnalises((atuais) => [analise, ...atuais]);
-      return true;
+      return { sucesso: true, detalhes: [] };
     } catch (falha) {
-      setErro(falha.message);
-      return false;
+      const detalhes = falha.detalhes ?? [];
+      // Erro de campo fica com o formulário; aqui guardo só o que é da página (API fora etc.).
+      if (!detalhes.length) {
+        setErro(falha);
+      }
+      return { sucesso: false, detalhes };
     } finally {
       setEnviando(false);
     }
@@ -50,9 +56,11 @@ export function useAnalises() {
       setAnalises((atuais) => atuais.filter((analise) => analise.id !== id));
       setUltimaAnalise((atual) => (atual?.id === id ? null : atual));
     } catch (falha) {
-      setErro(falha.message);
+      setErro(falha);
     }
   }
 
-  return { analises, ultimaAnalise, enviando, erro, analisar, remover };
+  const limparErro = () => setErro(null);
+
+  return { analises, ultimaAnalise, enviando, erro, analisar, remover, limparErro };
 }

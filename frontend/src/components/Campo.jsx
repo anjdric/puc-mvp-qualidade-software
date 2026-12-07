@@ -5,8 +5,9 @@
 import { CAMPOS_NUMERICOS, CAMPOS_SELECAO } from "../constants/camposCliente";
 import { InfoCampo } from "./InfoCampo";
 
-export function Campo({ nome, valor, aoAlterar }) {
+export function Campo({ nome, valor, erro, aoAlterar }) {
   const id = `campo-${nome}`;
+  const classe = erro ? "campo campo--erro" : "campo";
 
   if (nome in CAMPOS_SELECAO) {
     const { rotulo, info, opcoes } = CAMPOS_SELECAO[nome];
@@ -28,8 +29,10 @@ export function Campo({ nome, valor, aoAlterar }) {
   }
 
   const { rotulo, info, min, max, passo = 1, ajuda } = CAMPOS_NUMERICOS[nome];
+  // O leitor de tela lê o erro primeiro e depois a ajuda do campo.
+  const descricao = [erro && `${id}-erro`, ajuda && `${id}-ajuda`].filter(Boolean).join(" ");
   return (
-    <div className="campo">
+    <div className={classe}>
       <div className="campo__cabecalho">
         <label htmlFor={id}>{rotulo}</label>
         <InfoCampo id={id} texto={info} />
@@ -37,14 +40,19 @@ export function Campo({ nome, valor, aoAlterar }) {
       <input
         id={id}
         type="number"
-        required
         min={min}
         max={max}
         step={passo}
         value={valor}
         onChange={(evento) => aoAlterar(nome, evento.target.valueAsNumber)}
-        aria-describedby={ajuda ? `${id}-ajuda` : undefined}
+        aria-invalid={Boolean(erro)}
+        aria-describedby={descricao || undefined}
       />
+      {erro && (
+        <small id={`${id}-erro`} className="campo__erro">
+          {erro}
+        </small>
+      )}
       {ajuda && (
         <small id={`${id}-ajuda`} className="campo__ajuda">
           {ajuda}
