@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="tamanho" content="1400x500"><link rel="stylesheet" href="estilo.css">
+<style>.f{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr 40px 1fr 40px 1fr;align-items:stretch;flex:1;align-content:center}.f .seta{font-size:22px}.err{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:16px}</style></head><body><div class="tela">
+<h1 class="titulo">Fluxo de uma análise</h1><p class="sub">O que acontece entre o clique em "Analisar risco" e o resultado na tela</p>
+<div class="f">
+ <div class="caixa pessoa"><div class="ic">👤</div><h3>Analista</h3><p>Preenche nome e 17 campos e envia</p></div><div class="seta"><b>→</b></div>
+ <div class="caixa"><span class="tipo">Rota</span><h3>POST /api/v1/analises</h3><p>pydantic valida tipo, faixa e categoria; rejeita campo desconhecido</p></div><div class="seta"><b>→</b></div>
+ <div class="caixa sistema"><span class="tipo">Serviço</span><h3>AnaliseService</h3><p>Pede a predição ao classificador</p></div><div class="seta"><b>→</b></div>
+ <div class="caixa"><span class="tipo">Adapter + segurança</span><h3>SVM e HMAC</h3><p>Classe e confiança; nome vira pseudônimo e iniciais</p></div><div class="seta"><b>→</b></div>
+ <div class="caixa"><span class="tipo">Repositório</span><h3>Grava e responde</h3><p>201 com risco, confiança e versão do modelo</p></div>
+</div>
+<div class="err"><div class="caixa" style="border-color:var(--vermelho)"><span class="tipo" style="color:var(--vermelho)">Entrada inválida</span><h3>422 {mensagem, erros}</h3><p>Só o campo e o motivo, sem ecoar os dados enviados</p></div><div class="caixa" style="border-color:var(--amarelo)"><span class="tipo" style="color:var(--amarelo)">Análise inexistente</span><h3>404 {mensagem}</h3><p>Exceção de domínio traduzida num tratador central</p></div></div>
+<div class="assinatura"><span>MVP Análise de Risco de Crédito · PUC-Rio</span><span>Paulo Cesar Luna — CTO, Software Engineer and Solution Architect</span></div></div></body></html>

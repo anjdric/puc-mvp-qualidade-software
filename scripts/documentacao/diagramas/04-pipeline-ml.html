@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="tamanho" content="1400x540"><link rel="stylesheet" href="estilo.css">
+<style>.f{display:grid;grid-template-columns:repeat(4,1fr 46px) ;align-items:stretch;gap:0;flex:1;align-content:center;row-gap:30px}.f .caixa{display:flex;flex-direction:column}.f .seta{font-size:22px}</style></head><body><div class="tela">
+<h1 class="titulo">Pipeline de machine learning</h1><p class="sub">Do dataset ao modelo implantado, com o teste como portão</p>
+<div class="f">
+ <div class="caixa"><span class="tipo">1 · Carga</span><h3>Dataset por URL</h3><p>1.000 clientes, 20 atributos, códigos traduzidos</p></div><div class="seta"><b>→</b></div>
+ <div class="caixa"><span class="tipo">2 · Minimização</span><h3>17 features</h3><p>Sem sexo/estado civil, nacionalidade e telefone</p><span class="selo s-vermelho" style="align-self:flex-start">LGPD</span></div><div class="seta"><b>→</b></div>
+ <div class="caixa"><span class="tipo">3 · Holdout</span><h3>80/20 estratificado</h3><p>800 treino, 200 teste guardados até o fim</p></div><div class="seta"><b>→</b></div>
+ <div class="caixa"><span class="tipo">4 · Pipelines</span><h3>Escala + one-hot</h3><p>Padronização ou normalização como hiperparâmetro</p></div><div class="seta"><b>↓</b></div>
+ <div class="caixa"><span class="tipo">5 · Modelagem</span><h3>4 algoritmos</h3><p>KNN, Árvore, Naive Bayes, SVM</p></div><div class="seta"><b>→</b></div>
+ <div class="caixa"><span class="tipo">6 · Otimização</span><h3>GridSearchCV</h3><p>CV estratificada 10 folds, acurácia balanceada</p></div><div class="seta"><b>→</b></div>
+ <div class="caixa sistema"><span class="tipo">7 · Escolha</span><h3>SVM RBF</h3><p>0,757 bal. · recall mau 0,80 · bom 0,71</p></div><div class="seta"><b>→</b></div>
+ <div class="caixa" style="border-color:var(--verde)"><span class="tipo" style="color:var(--verde)">8 · Exportação e portão</span><h3>joblib + PyTest</h3><p>Modelo, metadados com SHA-256 e teste de referência; só implanta se passar</p></div><div></div>
+</div><div class="assinatura"><span>MVP Análise de Risco de Crédito · PUC-Rio</span><span>Paulo Cesar Luna — CTO, Software Engineer and Solution Architect</span></div></div></body></html>

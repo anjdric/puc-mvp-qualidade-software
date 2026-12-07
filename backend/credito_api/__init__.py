@@ -10,8 +10,10 @@ desenvolvimento, e concentra num só lugar a ligação entre as peças
 import os
 from pathlib import Path
 
+from flask import make_response
 from flask_cors import CORS
 from flask_openapi3 import Info, OpenAPI, Server
+from pydantic import ValidationError
 
 from credito_api.config import CONFIGURACOES, Config
 from credito_api.extensions import db
@@ -21,6 +23,7 @@ from credito_api.repositories.analise_repository import AnaliseRepository
 from credito_api.routes.analises import analises_bp
 from credito_api.routes.documentacao import documentacao_bp
 from credito_api.routes.modelo import modelo_bp
+from credito_api.schemas.erro import ErroCampo, ErroResposta
 from credito_api.seguranca.pseudonimizacao import Pseudonimizador
 from credito_api.services.analise_service import AnaliseNaoEncontradaError, AnaliseService
 
@@ -33,7 +36,7 @@ INFO = Info(
         "MVP da sprint **Qualidade de Software, Segurança e Sistemas Inteligentes** (PUC-Rio).\n\n"
         "A API carrega um modelo de machine learning (SVM treinado no dataset German Credit da UCI) "
         "e classifica o risco de crédito de um cliente como **bom pagador** ou **mau pagador**.\n\n"
-        "Por segurança, o nome do cliente não é armazenado: viram um pseudônimo HMAC-SHA256 e as iniciais."
+        "Por segurança, o nome do cliente não é armazenado: ele vira um pseudônimo HMAC-SHA256 e as iniciais."
     ),
 )
 
@@ -48,7 +51,13 @@ def create_app(ambiente: str | None = None, **sobrescritas) -> OpenAPI:
     """
     ambiente = ambiente or os.getenv("AMBIENTE", "desenvolvimento")
 
-    app = OpenAPI(__name__, info=INFO, servers=SERVIDORES)
+    app = OpenAPI(
+        __name__,
+        info=INFO,
+        servers=SERVIDORES,
+        validation_error_model=ErroResposta,
+        validation_error_callback=_resposta_de_validacao,
+    )
     app.config.from_object(CONFIGURACOES[ambiente])
     app.config.update(sobrescritas)
     Config.validar(app.config)
@@ -69,6 +78,19 @@ def create_app(ambiente: str | None = None, **sobrescritas) -> OpenAPI:
         db.create_all()
 
     return app
+
+
+def _resposta_de_validacao(erro: ValidationError):
+    """Devolvo os erros de validação no formato padrão da API.
+
+    O padrão do pydantic ecoa o valor recebido em cada erro, o que devolveria o nome
+    do cliente na resposta. Aqui eu mando só o campo e o motivo.
+    """
+    resposta = ErroResposta(
+        mensagem="Dados inválidos",
+        erros=[ErroCampo(campo=".".join(map(str, item["loc"])), mensagem=item["msg"]) for item in erro.errors()],
+    )
+    return make_response(resposta.model_dump(), 422)
 
 
 def _registrar_servicos(app: OpenAPI) -> None:
@@ -92,4 +114,4 @@ def _registrar_tratamento_de_erros(app: OpenAPI) -> None:
 
     @app.errorhandler(AnaliseNaoEncontradaError)
     def analise_nao_encontrada(erro: AnaliseNaoEncontradaError):
-        return {"mensagem": str(erro)}, 404
+        return ErroResposta(mensagem=str(erro)).model_dump(), 404

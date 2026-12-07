@@ -37,7 +37,7 @@ def _servico() -> AnaliseService:
 def criar_analise(body: AnaliseEntrada):
     """Envio os dados do cliente ao modelo e registro a análise.
 
-    O nome do cliente não é armazenado: viram um pseudônimo HMAC e as iniciais.
+    O nome do cliente não é armazenado: ele vira um pseudônimo HMAC e as iniciais.
     """
     analise = _servico().analisar(body.nome_cliente, body.dados_do_modelo())
     return AnaliseResposta.model_validate(analise).model_dump(mode="json"), 201

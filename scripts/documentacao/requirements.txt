@@ -1,0 +1,4 @@
+# Dependências só dos scripts de documentação (não fazem parte da aplicação).
+# Uso o Chrome ou o Edge já instalados; o Playwright não precisa baixar navegador.
+markdown==3.11.4
+playwright==1.65.3

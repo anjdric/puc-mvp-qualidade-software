@@ -1,0 +1,318 @@
+/*
+ * Estilos globais. Uso variáveis CSS para cores e espaçamentos e nomes de
+ * classe no padrão BEM (bloco__elemento--modificador), para ficar claro de onde
+ * cada regra vem.
+ */
+:root {
+  --cor-primaria: #1f4e79;
+  --cor-primaria-escura: #163a5a;
+  --cor-fundo: #f3f5f8;
+  --cor-cartao: #ffffff;
+  --cor-texto: #1e2a36;
+  --cor-texto-suave: #5b6878;
+  --cor-borda: #d5dce4;
+  --cor-baixo-risco: #1b7a46;
+  --cor-baixo-risco-fundo: #e5f4ec;
+  --cor-alto-risco: #b3261e;
+  --cor-alto-risco-fundo: #fbe9e7;
+  --raio: 10px;
+  --espaco: 16px;
+  font-family:
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    Roboto,
+    sans-serif;
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2 {
+  margin: 0 0 var(--espaco);
+}
+
+h2 {
+  font-size: 1.15rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Cabeçalho */
+.cabecalho {
+  background: var(--cor-primaria);
+  color: #fff;
+  padding: calc(var(--espaco) * 1.5) var(--espaco);
+}
+
+.cabecalho__conteudo {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.cabecalho h1 {
+  margin-bottom: 4px;
+  font-size: 1.6rem;
+}
+
+.cabecalho p {
+  margin: 0;
+  opacity: 0.85;
+}
+
+/* Layout */
+.conteudo {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: calc(var(--espaco) * 1.5) var(--espaco);
+  display: grid;
+  gap: calc(var(--espaco) * 1.5);
+}
+
+.conteudo__colunas {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+  gap: calc(var(--espaco) * 1.5);
+  align-items: start;
+}
+
+.conteudo__lateral {
+  display: grid;
+  gap: calc(var(--espaco) * 1.5);
+  position: sticky;
+  top: var(--espaco);
+}
+
+@media (max-width: 860px) {
+  .conteudo__colunas {
+    grid-template-columns: 1fr;
+  }
+
+  .conteudo__lateral {
+    position: static;
+  }
+}
+
+.cartao {
+  background: var(--cor-cartao);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: calc(var(--espaco) * 1.5);
+}
+
+/* Formulário */
+.formulario__secao {
+  border: none;
+  padding: 0;
+  margin: 0 0 calc(var(--espaco) * 1.5);
+}
+
+.formulario__secao legend {
+  font-weight: 600;
+  color: var(--cor-primaria);
+  margin-bottom: var(--espaco);
+}
+
+.formulario__grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--espaco);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo--largo {
+  margin-bottom: calc(var(--espaco) * 1.5);
+}
+
+.campo label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.campo input,
+.campo select {
+  font: inherit;
+  padding: 9px 10px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.campo input:focus-visible,
+.campo select:focus-visible,
+.botao:focus-visible {
+  outline: 3px solid #8fb8de;
+  outline-offset: 1px;
+}
+
+.campo__ajuda {
+  color: var(--cor-texto-suave);
+  font-size: 0.8rem;
+}
+
+/* Botões */
+.botao {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 6px;
+  border: none;
+}
+
+.botao--primario {
+  width: 100%;
+  padding: 12px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--cor-primaria);
+}
+
+.botao--primario:hover:not(:disabled) {
+  background: var(--cor-primaria-escura);
+}
+
+.botao--primario:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.botao--texto {
+  background: none;
+  color: var(--cor-alto-risco);
+  padding: 4px 8px;
+}
+
+/* Resultado */
+.resultado--vazio p {
+  color: var(--cor-texto-suave);
+}
+
+.resultado--bom_pagador {
+  border-color: var(--cor-baixo-risco);
+  background: var(--cor-baixo-risco-fundo);
+}
+
+.resultado--mau_pagador {
+  border-color: var(--cor-alto-risco);
+  background: var(--cor-alto-risco-fundo);
+}
+
+.resultado__cliente {
+  color: var(--cor-texto-suave);
+  margin: 0;
+}
+
+.resultado__titulo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 4px 0;
+}
+
+.resultado--bom_pagador .resultado__titulo {
+  color: var(--cor-baixo-risco);
+}
+
+.resultado--mau_pagador .resultado__titulo {
+  color: var(--cor-alto-risco);
+}
+
+.resultado__confianca {
+  display: grid;
+  gap: 6px;
+}
+
+.resultado__confianca progress {
+  width: 100%;
+}
+
+.resultado__aviso {
+  font-size: 0.8rem;
+  color: var(--cor-texto-suave);
+  margin-bottom: 0;
+}
+
+/* Painel do modelo */
+.painel-modelo dl {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.painel-modelo dl div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.painel-modelo dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Histórico */
+.historico__rolagem {
+  overflow-x: auto;
+}
+
+.historico table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.historico th,
+.historico td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--cor-borda);
+  white-space: nowrap;
+}
+
+.historico th {
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+}
+
+.selo {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.selo--bom_pagador {
+  color: var(--cor-baixo-risco);
+  background: var(--cor-baixo-risco-fundo);
+}
+
+.selo--mau_pagador {
+  color: var(--cor-alto-risco);
+  background: var(--cor-alto-risco-fundo);
+}
+
+/* Erro */
+.erro {
+  padding: 12px var(--espaco);
+  border-radius: var(--raio);
+  color: var(--cor-alto-risco);
+  background: var(--cor-alto-risco-fundo);
+  border: 1px solid var(--cor-alto-risco);
+}

@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="tamanho" content="1400x760"><link rel="stylesheet" href="estilo.css">
+<style>.camadas{display:grid;grid-template-columns:150px 1fr;gap:10px 18px;flex:1;align-content:center}.nome{font-weight:700;color:var(--azul-escuro);display:flex;align-items:center;font-size:14px}.linha{display:grid;gap:12px}</style></head><body><div class="tela">
+<h1 class="titulo">C4 Nível 3: Componentes da API</h1><p class="sub">Camadas com dependência sempre para dentro; a application factory monta e injeta tudo</p>
+<div class="camadas">
+ <div class="nome">Entrada HTTP</div>
+ <div class="linha" style="grid-template-columns:1fr 1fr 1fr"><div class="caixa"><span class="tipo">routes</span><h3>analises.py</h3><p>POST, GET, DELETE em /api/v1/analises</p></div><div class="caixa"><span class="tipo">routes</span><h3>modelo.py</h3><p>GET /api/v1/modelo</p></div><div class="caixa"><span class="tipo">schemas</span><h3>pydantic</h3><p>Validação estrita e contrato OpenAPI</p></div></div>
+ <div></div><div class="seta v" style="height:26px"><b>→</b></div>
+ <div class="nome">Regra de negócio</div>
+ <div class="caixa sistema"><span class="tipo">services</span><h3>AnaliseService</h3><p>Orquestra: classifica, pseudonimiza, registra. Não conhece HTTP nem SQL.</p></div>
+ <div></div><div class="seta v" style="height:26px"><b>→</b></div>
+ <div class="nome">Infraestrutura</div>
+ <div class="linha" style="grid-template-columns:1fr 1fr 1fr"><div class="caixa"><span class="tipo">ml · Adapter</span><h3>ClassificadorCredito</h3><p>Única classe que conhece scikit-learn; confere o hash antes de carregar</p></div><div class="caixa"><span class="tipo">repositories · Repository</span><h3>AnaliseRepository</h3><p>Acesso ao banco com SQLAlchemy</p></div><div class="caixa"><span class="tipo">seguranca</span><h3>Pseudonimizador</h3><p>HMAC-SHA256 do nome e iniciais</p></div></div>
+ <div></div><div style="height:6px"></div>
+ <div class="nome">Composição</div>
+ <div class="caixa externo"><span class="tipo">credito_api/__init__.py · Application Factory</span><h3>create_app(ambiente)</h3><p>Lê a configuração do ambiente, valida segredos, monta o serviço com as dependências concretas, registra rotas e trata erros num ponto só</p></div>
+</div><div class="assinatura"><span>MVP Análise de Risco de Crédito · PUC-Rio</span><span>Paulo Cesar Luna — CTO, Software Engineer and Solution Architect</span></div></div></body></html>

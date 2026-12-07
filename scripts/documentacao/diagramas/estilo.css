@@ -1,0 +1,26 @@
+/* Estilo comum dos diagramas. Cada diagrama é um HTML desenhado à mão e vira PNG pelo gerar_diagramas.py. */
+:root{--azul:#1f6fb2;--azul-escuro:#0b2545;--texto:#1f2a3a;--suave:#5b6878;--painel:#eef5fc;--borda:#cfe0f2;
+  --laranja:#d9622b;--amarelo:#c98a12;--verde:#2e9b57;--roxo:#6d55c7;--vermelho:#c93a3a}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--texto);font:15px/1.4 "Segoe UI",Bahnschrift,"DejaVu Sans",Arial,sans-serif}
+.tela{padding:34px 40px;height:100vh;display:flex;flex-direction:column}
+.titulo{font-size:24px;font-weight:700;color:var(--azul-escuro);margin:0}
+.sub{color:var(--suave);margin:4px 0 22px;font-size:14px}
+.assinatura{margin-top:auto;padding-top:14px;font-size:11px;color:var(--suave);display:flex;justify-content:space-between;border-top:1px solid var(--borda)}
+.caixa{background:var(--painel);border:1.5px solid var(--borda);border-radius:12px;padding:14px 16px}
+.caixa h3{margin:0 0 4px;font-size:16px;color:var(--azul-escuro)}
+.caixa .tipo{font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--azul);text-transform:uppercase}
+.caixa p{margin:4px 0 0;font-size:13px;color:var(--suave)}
+.pessoa{background:#fff;border:2px solid var(--azul);text-align:center}
+.pessoa .ic{font-size:30px;line-height:1}
+.sistema{background:var(--azul);border-color:var(--azul);color:#fff}
+.sistema h3,.sistema .tipo{color:#fff}.sistema p{color:#dbe9f7}
+.externo{background:#f4f4f6;border-color:#d6d6de;border-style:dashed}
+.externo h3{color:#3c4452}
+.seta{display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--azul);font-size:12px;text-align:center;gap:2px}
+.seta b{font-size:26px;line-height:1}
+.seta.v b{transform:rotate(90deg)}
+.selo{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff;margin-top:6px}
+.s-verde{background:var(--verde)}.s-laranja{background:var(--laranja)}.s-roxo{background:var(--roxo)}.s-amarelo{background:var(--amarelo)}.s-vermelho{background:var(--vermelho)}
+.grupo{border:2px dashed var(--borda);border-radius:16px;padding:16px;position:relative}
+.grupo>.rotulo{position:absolute;top:-11px;left:16px;background:#fff;padding:0 8px;font-size:12px;font-weight:700;color:var(--azul)}

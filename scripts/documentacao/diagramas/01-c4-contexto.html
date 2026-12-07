@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="tamanho" content="1400x640"><link rel="stylesheet" href="estilo.css">
+<style>.g{display:grid;grid-template-columns:230px 120px 1fr 120px 260px;grid-template-rows:1fr 1fr;gap:18px 0;align-items:center;flex:1}</style></head><body><div class="tela">
+<h1 class="titulo">C4 Nível 1: Contexto</h1><p class="sub">Quem usa o sistema e com o que ele se relaciona</p>
+<div class="g">
+ <div class="caixa pessoa" style="grid-row:1"><div class="ic">👤</div><span class="tipo">Pessoa</span><h3>Analista de crédito</h3><p>Informa o perfil do cliente e decide a concessão</p></div>
+ <div class="seta" style="grid-row:1"><b>→</b>informa dados,<br>recebe o risco</div>
+ <div class="caixa sistema" style="grid-row:1/3;padding:26px"><span class="tipo">Sistema</span><h3 style="font-size:22px">Análise de Risco de Crédito</h3><p style="font-size:14px">Classifica o cliente como bom ou mau pagador com um modelo de machine learning embarcado, registra as análises sem guardar o nome do cliente e expõe uma API documentada.</p></div>
+ <div class="seta" style="grid-row:1"><b>←</b>dataset público</div>
+ <div class="caixa externo" style="grid-row:1"><span class="tipo">Sistema externo</span><h3>UCI ML Repository</h3><p>Statlog German Credit Data (1.000 clientes)</p></div>
+ <div class="caixa pessoa" style="grid-row:2"><div class="ic">👤</div><span class="tipo">Pessoa</span><h3>Cientista de dados</h3><p>Treina, compara e exporta o modelo</p></div>
+ <div class="seta" style="grid-row:2"><b>→</b>publica o<br>modelo treinado</div>
+ <div class="seta" style="grid-row:2"><b>←</b>executa o<br>notebook</div>
+ <div class="caixa externo" style="grid-row:2"><span class="tipo">Sistema externo</span><h3>Google Colab</h3><p>Ambiente onde o notebook de treino roda</p></div>
+</div><div class="assinatura"><span>MVP Análise de Risco de Crédito · PUC-Rio</span><span>Paulo Cesar Luna — CTO, Software Engineer and Solution Architect</span></div></div></body></html>

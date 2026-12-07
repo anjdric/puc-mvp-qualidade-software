@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="tamanho" content="1400x620"><link rel="stylesheet" href="estilo.css">
+<style>.g{display:grid;grid-template-columns:250px 90px 1fr;gap:16px;align-items:center}.srv{display:grid;grid-template-columns:1fr 70px 1fr;grid-template-rows:auto auto;gap:14px;align-items:center}</style></head><body><div class="tela">
+<h1 class="titulo">C4 Nível 2: Contêineres</h1><p class="sub">As peças que rodam e como conversam</p>
+<div class="g">
+ <div class="grupo" style="display:flex;align-items:center"><span class="rotulo">Navegador do analista</span>
+  <div class="caixa" style="width:100%"><span class="tipo">Contêiner · SPA</span><h3>Front-end</h3><p>React 19 + Vite, porta 5173. Formulário, resultado, histórico e painel do modelo.</p><span class="selo s-verde">React</span></div></div>
+ <div class="seta"><b>→</b>JSON / HTTP<br>/api/v1</div>
+ <div class="grupo"><span class="rotulo">Servidor</span>
+  <div class="srv">
+   <div class="caixa" style="grid-row:1/3;align-self:stretch"><span class="tipo">Contêiner · API REST</span><h3>Back-end</h3><p>Flask 3 + flask-openapi3, porta 5000. Valida com pydantic, classifica, pseudonimiza e registra. Documentação Swagger, ReDoc e RapiDoc em /openapi.</p><span class="selo s-laranja">Flask</span> <span class="selo s-roxo">OpenAPI</span></div>
+   <div class="seta"><b>→</b>carrega<br>na subida</div>
+   <div class="caixa"><span class="tipo">Artefato</span><h3>Modelo SVM</h3><p>Pipeline joblib com pré-processamento, metadados e hash SHA-256</p><span class="selo s-amarelo">scikit-learn</span></div>
+   <div class="seta"><b>→</b>SQLAlchemy</div>
+   <div class="caixa"><span class="tipo">Banco de dados</span><h3>SQLite</h3><p>Histórico de análises, sem o nome do cliente</p></div>
+  </div></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 90px 1fr;gap:16px;margin-top:18px;align-items:center">
+ <div class="caixa externo"><span class="tipo">Contêiner · Treinamento</span><h3>Notebook (Google Colab)</h3><p>Treina KNN, Árvore, Naive Bayes e SVM; exporta modelo, metadados e o conjunto de teste de referência</p></div>
+ <div class="seta"><b>→</b>artefatos</div>
+ <div class="caixa" style="border-color:var(--verde)"><span class="tipo" style="color:var(--verde)">Portão de qualidade</span><h3>Testes PyTest</h3><p>Barram a implantação se o modelo não atingir os critérios da US01 ou sair de sincronia com a API</p></div>
+</div><div class="assinatura"><span>MVP Análise de Risco de Crédito · PUC-Rio</span><span>Paulo Cesar Luna — CTO, Software Engineer and Solution Architect</span></div></div></body></html>
