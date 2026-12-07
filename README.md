@@ -426,13 +426,14 @@ Para apontar para outra API, copie `.env.example` para `.env.local` e ajuste `VI
 | Documento | Conteúdo |
 |---|---|
 | [Documento de arquitetura](docs/architecture/documento-arquitetura.md) ([PDF](docs/architecture/entrega/)) | Requisitos, C4, 4+1, tecnologias, segurança, qualidade, métricas e riscos |
+| [Apresentação dos resultados (PDF)](docs/architecture/entrega/MVP-Analise-Credito-Apresentacao-Resultados.pdf) | Cada etapa do modelo, sem código: problema e critérios, dados, preparação, otimização, comparação, custo dos erros, segurança, viés e conclusão, com os gráficos e as métricas do notebook |
 | [ADRs](docs/architecture/) | ADR-001 a ADR-009 |
 | [Relatório de métricas](docs/relatorios/relatorio-metricas-modelos.md) | Comparação completa dos quatro modelos |
 | [Roteiro do vídeo](docs/roteiro/roteiro-video.md) | Roteiro da apresentação de 3 minutos |
 
 #### 📂 `/docs`
 
-- 📁 **architecture/**: `documento-arquitetura.md` (C4, 4+1, segurança, qualidade, métricas, riscos), ADR-001 a ADR-009, `imagens/` com diagramas e telas e `entrega/` com o PDF.
+- 📁 **architecture/**: `documento-arquitetura.md` (C4, 4+1, segurança, qualidade, métricas, riscos), ADR-001 a ADR-009, `imagens/` com diagramas e telas e `entrega/` com os PDFs do documento de arquitetura e da apresentação dos resultados.
 - 📁 **relatorios/**: `relatorio-metricas-modelos.md` e os gráficos do treinamento.
 - 📁 **roteiro/**: roteiro do vídeo de 3 minutos.
 
