@@ -2,11 +2,14 @@
 
 | Item | Valor |
 |---|---|
-| Responsável técnico | Paulo Cesar Luna |
+| Autor e responsável técnico | Paulo Cesar Luna |
 | Sistema | MVP Análise de Risco de Crédito (notebook de ML, API Flask e front-end React) |
-| Contexto acadêmico | PUC-Rio · Pós-graduação em Engenharia de Software · Sprint Qualidade de Software, Segurança e Sistemas Inteligentes |
+| Instituição | PUC-Rio |
+| Curso | Pós-graduação em Engenharia de Software |
+| Sprint | Qualidade de Software, Segurança e Sistemas Inteligentes |
+| Contato | anjdric@gmail.com |
 | Versão do sistema | 1.0.0 (modelo SVM 1.0.0) |
-| Versão do documento | 1.0 |
+| Versão do documento | 1.1 |
 | Repositório | https://github.com/anjdric/puc-mvp-qualidade-software |
 | Modelos usados | C4 model · 4+1 · ADR |
 
@@ -17,6 +20,7 @@
 | Versão | Data | Autor | Alteração |
 |---|---|---|---|
 | 1.0 | 07/12/2026 | Paulo Cesar Luna | Versão inicial para a entrega do MVP |
+| 1.1 | 07/12/2026 | Paulo Cesar Luna | Contato no cabeçalho, conversão de DM salva no SQLite, rota de referências, troca do modelo pelo pacote zip e 28 testes |
 
 ### Aprovação
 
@@ -136,7 +140,7 @@ Os três cenários são verificados por `backend/tests/test_desempenho_modelo.py
 |---|---|---|
 | Notebook | Python, scikit-learn, Google Colab | Treinar, comparar e exportar o modelo |
 | API | Flask 3, flask-openapi3, pydantic, SQLAlchemy | Validar a entrada, classificar, registrar e documentar |
-| Banco | SQLite | Guardar o histórico de análises, sem o nome do cliente |
+| Banco | SQLite | Guardar o histórico de análises, sem o nome do cliente, e a cotação usada na conversão de DM para real |
 | Front-end | React 19, Vite | Formulário, resultado, histórico e painel do modelo |
 
 ### 4.3 Nível 3: componentes da API
@@ -225,8 +229,9 @@ As versões exatas estão em `backend/requirements.txt` e `frontend/package-lock
 | GET | `/api/v1/analises/{id}` | Consulta uma análise | 200, 404 |
 | DELETE | `/api/v1/analises/{id}` | Remove uma análise | 204, 404 |
 | GET | `/api/v1/modelo` | Versão, algoritmo, hiperparâmetros e métricas do modelo em uso | 200 |
+| GET | `/api/v1/referencias/conversao-dm` | Conversão de valores de referência de DM para real, com a cotação gravada no banco | 200, 503 |
 
-A documentação interativa fica em `http://localhost:5000/openapi` (Swagger, ReDoc e RapiDoc), gerada a partir dos mesmos schemas pydantic que validam as requisições.
+A documentação interativa fica em `http://localhost:5000/openapi/swagger`, `/openapi/redoc` e `/openapi/rapidoc`, gerada a partir dos mesmos schemas pydantic que validam as requisições.
 
 ## 10. Segurança
 
@@ -272,8 +277,9 @@ Dados de crédito são dados pessoais: combinados, identificam uma pessoa e afet
 | `test_contrato_modelo.py` | Categorias e features da API iguais às do modelo, versão do scikit-learn, recusa de modelo adulterado, formato da predição | Evitar que modelo e API saiam de sincronia |
 | `test_api_analises.py` | CRUD, validação de entradas inválidas, ausência de dados pessoais nas respostas | Garantir o contrato HTTP e as regras de segurança |
 | `test_pseudonimizacao.py` | Pseudônimo estável, dependente da chave e irreversível sem ela | Garantir a proteção do nome |
+| `test_conversao.py` | Cotação gravada no SQLite, taxa fixa DM/euro e valores convertidos | Garantir que a tabela de referência em reais está correta |
 
-São 24 testes, todos passando. O teste de contrato já se pagou no desenvolvimento: detectou que a documentação da UCI prevê a finalidade "férias", mas nenhum cliente da base tem esse valor; a API aceitava uma categoria que o modelo nunca viu, e corrigi o schema.
+São 28 testes, todos passando. O teste de contrato já se pagou no desenvolvimento: detectou que a documentação da UCI prevê a finalidade "férias", mas nenhum cliente da base tem esse valor; a API aceitava uma categoria que o modelo nunca viu, e corrigi o schema.
 
 | Parte | Ferramenta | Comando |
 |---|---|---|
@@ -311,7 +317,7 @@ O MVP roda localmente: o navegador acessa o front-end Vite (porta 5173), que cha
 | `DATABASE_URL` | `backend/.env` (opcional) | Banco diferente do SQLite padrão |
 | `VITE_API_URL` | `frontend/.env` | URL base da API |
 
-Para trocar o modelo: reexecuto o notebook, copio os artefatos para `backend/credito_api/ml/artefatos/` e o conjunto de referência para `backend/tests/dados/`, e rodo `python -m pytest`. Se o novo modelo não atender os critérios, a suíte falha e ele não deve ser implantado.
+Para trocar o modelo: reexecuto o notebook, extraio na raiz do repositório o `artefatos_modelo_credito.zip` que ele gera (o pacote já traz as pastas `backend/credito_api/ml/artefatos/` e `backend/tests/dados/`) e rodo `python -m pytest`. Se o novo modelo não atender os critérios, a suíte falha e ele não deve ser implantado.
 
 ## 14. Riscos e evolução
 

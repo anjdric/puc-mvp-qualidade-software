@@ -4,13 +4,22 @@ from pydantic import BaseModel, Field
 
 
 class ModeloResposta(BaseModel):
-    nome: str = Field(examples=["modelo_credito"])
-    versao: str = Field(examples=["1.0.0"])
-    algoritmo: str = Field(examples=["SVM"])
-    hiperparametros: dict[str, str]
+    nome: str = Field(description="Nome do artefato do modelo", examples=["modelo_credito"])
+    versao: str = Field(description="Versão do modelo", examples=["1.0.0"])
+    algoritmo: str = Field(description="Algoritmo escolhido no notebook", examples=["SVM"])
+    hiperparametros: dict[str, str] = Field(
+        description="Hiperparâmetros encontrados na otimização",
+        examples=[{"kernel": "rbf", "C": "0.5", "gamma": "0.01", "escala": "StandardScaler"}],
+    )
     gerado_em: str = Field(description="Data de exportação do modelo pelo notebook")
-    metricas_teste: dict[str, float] = Field(description="Desempenho no conjunto de teste")
-    criterios_aceite: dict[str, float] = Field(description="Mínimos exigidos pela história US01")
-    features_numericas: list[str]
-    features_categoricas: list[str]
+    metricas_teste: dict[str, float] = Field(
+        description="Desempenho no conjunto de teste",
+        examples=[{"acuracia_balanceada": 0.7571, "recall_mau_pagador": 0.8, "recall_bom_pagador": 0.7143}],
+    )
+    criterios_aceite: dict[str, float] = Field(
+        description="Mínimos exigidos pela história US01",
+        examples=[{"acuracia_balanceada": 0.7, "recall_mau_pagador": 0.7, "recall_bom_pagador": 0.65}],
+    )
+    features_numericas: list[str] = Field(description="Atributos numéricos que o modelo recebe")
+    features_categoricas: list[str] = Field(description="Atributos categóricos que o modelo recebe")
     atributos_removidos: list[str] = Field(description="Atributos excluídos por minimização de dados")

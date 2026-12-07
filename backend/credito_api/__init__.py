@@ -20,12 +20,15 @@ from credito_api.extensions import db
 from credito_api.logging_config import configurar_logging
 from credito_api.ml.classificador import ClassificadorCredito
 from credito_api.repositories.analise_repository import AnaliseRepository
+from credito_api.repositories.cotacao_repository import CotacaoRepository
 from credito_api.routes.analises import analises_bp
 from credito_api.routes.documentacao import documentacao_bp
 from credito_api.routes.modelo import modelo_bp
+from credito_api.routes.referencias import referencias_bp
 from credito_api.schemas.erro import ErroCampo, ErroResposta
 from credito_api.seguranca.pseudonimizacao import Pseudonimizador
 from credito_api.services.analise_service import AnaliseNaoEncontradaError, AnaliseService
+from credito_api.services.conversao_service import ConversaoService, CotacaoIndisponivelError
 
 VERSAO_API = "1.0.0"
 
@@ -73,9 +76,11 @@ def create_app(ambiente: str | None = None, **sobrescritas) -> OpenAPI:
     _registrar_rotas(app)
     _registrar_tratamento_de_erros(app)
 
-    # Crio as tabelas uma única vez, na subida, e não a cada requisição.
+    # Crio as tabelas uma única vez, na subida, e não a cada requisição,
+    # e gravo a cotação de referência do DM se o banco ainda não tiver uma.
     with app.app_context():
         db.create_all()
+        app.extensions["conversao_service"].garantir_cotacao_inicial()
 
     return app
 
@@ -101,12 +106,14 @@ def _registrar_servicos(app: OpenAPI) -> None:
         repositorio=AnaliseRepository(),
         pseudonimizador=Pseudonimizador(app.config["CHAVE_PSEUDONIMIZACAO"]),
     )
+    app.extensions["conversao_service"] = ConversaoService(repositorio=CotacaoRepository())
 
 
 def _registrar_rotas(app: OpenAPI) -> None:
     app.register_api(documentacao_bp)
     app.register_api(analises_bp)
     app.register_api(modelo_bp)
+    app.register_api(referencias_bp)
 
 
 def _registrar_tratamento_de_erros(app: OpenAPI) -> None:
@@ -115,3 +122,7 @@ def _registrar_tratamento_de_erros(app: OpenAPI) -> None:
     @app.errorhandler(AnaliseNaoEncontradaError)
     def analise_nao_encontrada(erro: AnaliseNaoEncontradaError):
         return ErroResposta(mensagem=str(erro)).model_dump(), 404
+
+    @app.errorhandler(CotacaoIndisponivelError)
+    def cotacao_indisponivel(erro: CotacaoIndisponivelError):
+        return ErroResposta(mensagem=str(erro)).model_dump(), 503

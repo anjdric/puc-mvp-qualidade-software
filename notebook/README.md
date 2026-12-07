@@ -22,6 +22,8 @@ O notebook roda do início ao fim sem nenhuma configuração: o dataset é carre
 
 ## Arquivos gerados
 
+O Colab baixa um único arquivo, `artefatos_modelo_credito.zip`, com os três artefatos já nas pastas de destino. Basta extraí-lo na raiz do repositório.
+
 | Arquivo | Destino no repositório |
 |---|---|
 | `modelo_credito.joblib` | `backend/credito_api/ml/artefatos/` |

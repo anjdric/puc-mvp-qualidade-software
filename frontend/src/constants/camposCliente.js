@@ -3,13 +3,21 @@
  *
  * O formulário é montado a partir desta lista: para mudar um campo, eu mudo
  * aqui e não no JSX. Os valores (`valor`) são exatamente o contrato da API;
- * os rótulos (`rotulo`) são o que o analista lê na tela.
+ * os rótulos (`rotulo`) são o que o analista lê na tela, e `info` é a explicação
+ * que aparece no ícone de informação ao lado de cada campo.
  */
 
 export const CAMPOS_NUMERICOS = {
-  duracao_meses: { rotulo: "Prazo (meses)", min: 1, max: 120, padrao: 18 },
+  duracao_meses: {
+    rotulo: "Prazo (meses)",
+    info: "Em quantos meses o cliente vai pagar o empréstimo. Prazos longos costumam elevar o risco.",
+    min: 1,
+    max: 120,
+    padrao: 18,
+  },
   valor_credito: {
     rotulo: "Valor do crédito (DM)",
+    info: "Valor pedido, em DM (marcos alemães), a moeda da Alemanha quando o dataset foi coletado. Não é convertido para real: o modelo aprendeu com valores em DM.",
     min: 100,
     max: 100000,
     padrao: 2300,
@@ -17,6 +25,7 @@ export const CAMPOS_NUMERICOS = {
   },
   taxa_parcela: {
     rotulo: "Peso da parcela na renda",
+    info: "Quanto a parcela pesa na renda disponível do cliente, numa escala de 1 (parcela leve) a 4 (parcela pesada).",
     min: 1,
     max: 4,
     padrao: 3,
@@ -24,25 +33,40 @@ export const CAMPOS_NUMERICOS = {
   },
   tempo_residencia: {
     rotulo: "Tempo na residência",
+    info: "Há quanto tempo o cliente mora no endereço atual, numa escala de 1 (pouco tempo) a 4 (muito tempo). Estabilidade costuma reduzir o risco.",
     min: 1,
     max: 4,
     padrao: 3,
     ajuda: "1 = pouco tempo, 4 = muito tempo",
   },
-  idade: { rotulo: "Idade", min: 18, max: 100, padrao: 33 },
+  idade: {
+    rotulo: "Idade",
+    info: "Idade do cliente em anos. O modelo tende a dar mais alto risco a clientes jovens; esse viés está registrado na documentação.",
+    min: 18,
+    max: 100,
+    padrao: 33,
+  },
   qtd_creditos: {
     rotulo: "Créditos neste banco",
+    info: "Quantos créditos o cliente tem neste banco, contando o que está sendo pedido agora.",
     min: 1,
     max: 10,
     padrao: 1,
     ajuda: "Contando este",
   },
-  qtd_dependentes: { rotulo: "Dependentes", min: 0, max: 10, padrao: 1 },
+  qtd_dependentes: {
+    rotulo: "Dependentes",
+    info: "Quantas pessoas dependem financeiramente do cliente.",
+    min: 0,
+    max: 10,
+    padrao: 1,
+  },
 };
 
 export const CAMPOS_SELECAO = {
   finalidade: {
     rotulo: "Finalidade",
+    info: "Para que o dinheiro será usado.",
     padrao: "radio_tv",
     opcoes: {
       carro_novo: "Carro novo",
@@ -59,6 +83,7 @@ export const CAMPOS_SELECAO = {
   },
   status_conta: {
     rotulo: "Saldo em conta corrente",
+    info: 'Saldo da conta corrente do cliente neste banco, em DM (marcos alemães). "Não tem conta" significa que ele não tem conta corrente aqui.',
     padrao: "sem_conta",
     opcoes: {
       negativo: "Negativo",
@@ -69,6 +94,7 @@ export const CAMPOS_SELECAO = {
   },
   poupanca: {
     rotulo: "Poupança e aplicações",
+    info: "Quanto o cliente tem em poupança e aplicações, em DM (marcos alemães).",
     padrao: "ate_100",
     opcoes: {
       ate_100: "Até 100 DM",
@@ -80,6 +106,7 @@ export const CAMPOS_SELECAO = {
   },
   historico_credito: {
     rotulo: "Histórico de crédito",
+    info: 'Como o cliente pagou créditos anteriores. "Conta crítica" indica créditos em outros bancos ou problemas graves de pagamento.',
     padrao: "em_dia",
     opcoes: {
       sem_creditos_ou_todos_pagos: "Sem créditos ou todos pagos",
@@ -91,16 +118,19 @@ export const CAMPOS_SELECAO = {
   },
   outros_parcelamentos: {
     rotulo: "Outros parcelamentos",
+    info: "Se o cliente já paga outros parcelamentos, em bancos ou em lojas.",
     padrao: "nenhum",
     opcoes: { nenhum: "Nenhum", banco: "Em banco", lojas: "Em lojas" },
   },
   outros_devedores: {
     rotulo: "Garantias",
+    info: "Se há outra pessoa que garante a dívida: um co-solicitante (divide o empréstimo) ou um fiador (paga se o cliente não pagar).",
     padrao: "nenhum",
     opcoes: { nenhum: "Nenhuma", co_solicitante: "Co-solicitante", fiador: "Fiador" },
   },
   patrimonio: {
     rotulo: "Principal patrimônio",
+    info: "O bem mais valioso do cliente, que serve de garantia indireta.",
     padrao: "carro_ou_outros",
     opcoes: {
       imovel: "Imóvel",
@@ -111,6 +141,7 @@ export const CAMPOS_SELECAO = {
   },
   tempo_emprego: {
     rotulo: "Tempo no emprego atual",
+    info: "Há quanto tempo o cliente está no emprego atual.",
     padrao: "1_a_4_anos",
     opcoes: {
       desempregado: "Desempregado",
@@ -122,6 +153,7 @@ export const CAMPOS_SELECAO = {
   },
   profissao: {
     rotulo: "Qualificação profissional",
+    info: "Nível de qualificação profissional do cliente.",
     padrao: "qualificado",
     opcoes: {
       nao_qualificado_nao_residente: "Não qualificado (não residente)",
@@ -132,6 +164,7 @@ export const CAMPOS_SELECAO = {
   },
   moradia: {
     rotulo: "Moradia",
+    info: "Se o cliente mora em imóvel próprio, alugado ou cedido (sem pagar aluguel).",
     padrao: "propria",
     opcoes: { propria: "Própria", aluguel: "Aluguel", gratuita: "Cedida" },
   },
@@ -192,3 +225,8 @@ export const ROTULOS_RESULTADO = {
     descricao: "O modelo classifica o cliente como mau pagador.",
   },
 };
+
+/** Aviso sobre a moeda: o dataset é alemão, dos anos 1990, e os valores estão em marcos alemães. */
+export const AVISO_MOEDA =
+  "Os valores em DM estão em marcos alemães, a moeda do dataset German Credit (Alemanha, anos 1990). " +
+  "O modelo foi treinado nessa moeda, por isso os valores não são convertidos para real.";

@@ -32,21 +32,29 @@ src/
 ├─ App.jsx                  monta a página e liga hooks e componentes
 ├─ services/
 │  ├─ apiClient.js          fetch, URL base e tratamento de erros
-│  └─ analiseService.js     uma função por rota da API
+│  ├─ analiseService.js     uma função por rota de análises e modelo
+│  └─ referenciaService.js  conversão de DM para real
 ├─ hooks/
 │  ├─ useAnalises.js        estado das análises (criar, listar, remover)
-│  └─ useModelo.js          informações do modelo em uso
+│  ├─ useModelo.js          informações do modelo em uso
+│  └─ useConversaoDm.js     tabela de conversão de DM para real
 ├─ constants/
-│  └─ camposCliente.js      definição dos campos: rótulos, limites e valores padrão
+│  ├─ camposCliente.js      definição dos campos: rótulos, explicações, limites e valores padrão
+│  └─ autoria.js            autor, contato e curso exibidos no cabeçalho e no rodapé
 ├─ components/              componentes de apresentação
-│  ├─ Cabecalho.jsx
+│  ├─ Cabecalho.jsx         banner PUC-Rio MVP e nome do sistema
+│  ├─ SobreDataset.jsx      explicação do dataset German Credit
+│  ├─ InfoCampo.jsx         ícone de informação com a explicação de cada campo
+│  ├─ TabelaConversao.jsx   referência de DM em reais
+│  ├─ Rodape.jsx            rodapé fixo com a autoria
 │  ├─ FormularioAnalise.jsx
 │  ├─ Campo.jsx
 │  ├─ ResultadoAnalise.jsx
 │  ├─ PainelModelo.jsx
 │  ├─ HistoricoAnalises.jsx
 │  └─ MensagemErro.jsx
-└─ styles/global.css        estilos com variáveis CSS e classes BEM
+├─ assets/                  imagem de fundo do cabeçalho
+└─ styles/global.css        identidade visual (marinho e dourado), variáveis CSS e classes BEM
 ```
 
 O formulário é gerado a partir de `camposCliente.js`. Para mudar um campo, mudo só esse arquivo.

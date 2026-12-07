@@ -10,4 +10,5 @@ documentacao_bp = APIBlueprint("documentacao", __name__, abp_tags=[tag_documenta
 
 @documentacao_bp.get("/", summary="Ir para a documentação")
 def raiz():
+    """Redireciono para a página que oferece Swagger, ReDoc e RapiDoc."""
     return redirect("/openapi")

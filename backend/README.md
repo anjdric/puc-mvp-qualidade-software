@@ -23,12 +23,29 @@ python -c "import secrets; print(secrets.token_hex(32))"
 flask run
 ```
 
-A API sobe em `http://localhost:5000`. Abrir a raiz leva à documentação, onde dá para escolher entre **Swagger**, **ReDoc** e **RapiDoc**.
+A API sobe em `http://localhost:5000`. Abrir a raiz leva à documentação, onde dá para escolher entre **Swagger**, **ReDoc** e **RapiDoc**:
+
+- Swagger UI: http://localhost:5000/openapi/swagger
+- ReDoc: http://localhost:5000/openapi/redoc
+- RapiDoc: http://localhost:5000/openapi/rapidoc
+
+## Rotas
+
+| Método | Rota | Descrição |
+|---|---|---|
+| POST | `/api/v1/analises` | Classifica um cliente e registra a análise |
+| GET | `/api/v1/analises` | Lista as análises |
+| GET | `/api/v1/analises/{id}` | Consulta uma análise |
+| DELETE | `/api/v1/analises/{id}` | Remove uma análise |
+| GET | `/api/v1/modelo` | Versão e métricas do modelo em uso |
+| GET | `/api/v1/referencias/conversao-dm` | Conversão de DM para real com a cotação gravada no banco |
+
+O banco é um SQLite em `instance/analises.sqlite3`, com as tabelas `analises` e `cotacoes`. A cotação inicial do euro é gravada na primeira subida (`services/conversao_service.py`); para atualizá-la, basta inserir uma cotação mais recente na tabela `cotacoes`.
 
 ## Testes e qualidade
 
 ```bash
-python -m pytest     # 24 testes: desempenho do modelo, contrato, API e pseudonimização
+python -m pytest     # 28 testes: desempenho do modelo, contrato, API, pseudonimização e conversão
 ruff check .         # lint
 ruff format .        # formatação
 ```
@@ -65,8 +82,8 @@ A explicação das camadas e dos padrões está no [documento de arquitetura](..
 
 ## Trocando o modelo
 
-1. Rode o notebook e baixe `modelo_credito.joblib`, `modelo_credito.metadata.json` e `dados_teste_referencia.csv`.
-2. Copie os dois primeiros para `credito_api/ml/artefatos/` e o terceiro para `tests/dados/`.
+1. Rode o notebook no Colab e baixe `artefatos_modelo_credito.zip` (gerado no fim da seção 9).
+2. Extraia o .zip na raiz do repositório: ele já traz as pastas `backend/credito_api/ml/artefatos/` e `backend/tests/dados/`.
 3. Se a versão do scikit-learn nos metadados mudou, atualize o `requirements.txt`.
 4. Rode `python -m pytest`. **Só implante se todos os testes passarem.**
 

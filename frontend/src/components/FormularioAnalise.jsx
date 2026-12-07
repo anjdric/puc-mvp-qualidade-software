@@ -4,8 +4,9 @@
  */
 import { useState } from "react";
 
-import { SECOES_FORMULARIO, valoresIniciais } from "../constants/camposCliente";
+import { AVISO_MOEDA, SECOES_FORMULARIO, valoresIniciais } from "../constants/camposCliente";
 import { Campo } from "./Campo";
+import { InfoCampo } from "./InfoCampo";
 
 export function FormularioAnalise({ aoEnviar, enviando }) {
   const [valores, setValores] = useState(valoresIniciais);
@@ -27,9 +28,16 @@ export function FormularioAnalise({ aoEnviar, enviando }) {
   return (
     <form className="cartao formulario" onSubmit={enviar}>
       <h2>Nova análise</h2>
+      <p className="formulario__aviso">{AVISO_MOEDA}</p>
 
       <div className="campo campo--largo">
-        <label htmlFor="campo-nome_cliente">Nome do cliente</label>
+        <div className="campo__cabecalho">
+          <label htmlFor="campo-nome_cliente">Nome do cliente</label>
+          <InfoCampo
+            id="campo-nome_cliente"
+            texto="Usado só para identificar a análise na tela. Não entra no modelo e não é gravado: viram as iniciais e um pseudônimo HMAC."
+          />
+        </div>
         <input
           id="campo-nome_cliente"
           type="text"

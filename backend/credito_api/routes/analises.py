@@ -37,7 +37,10 @@ def _servico() -> AnaliseService:
 def criar_analise(body: AnaliseEntrada):
     """Envio os dados do cliente ao modelo e registro a análise.
 
+    Os valores em dinheiro vão em marcos alemães (DM), a moeda do dataset.
     O nome do cliente não é armazenado: ele vira um pseudônimo HMAC e as iniciais.
+    Campos fora das faixas ou das categorias aceitas, ou campos desconhecidos,
+    recebem 422 com a lista dos erros.
     """
     analise = _servico().analisar(body.nome_cliente, body.dados_do_modelo())
     return AnaliseResposta.model_validate(analise).model_dump(mode="json"), 201
@@ -45,7 +48,10 @@ def criar_analise(body: AnaliseEntrada):
 
 @analises_bp.get("", summary="Listar as análises", responses={200: ListaAnalisesResposta})
 def listar_analises():
-    """Devolvo as análises da mais recente para a mais antiga."""
+    """Devolvo as análises da mais recente para a mais antiga.
+
+    Cada item traz só as iniciais do cliente, nunca o nome.
+    """
     analises = _servico().listar()
     resposta = ListaAnalisesResposta(
         total=len(analises),
@@ -60,6 +66,10 @@ def listar_analises():
     responses={200: AnaliseResposta, 404: ErroResposta},
 )
 def buscar_analise(path: AnalisePath):
+    """Devolvo uma análise pelo identificador.
+
+    Responde 404 quando a análise não existe ou já foi removida.
+    """
     analise = _servico().buscar(path.analise_id)
     return AnaliseResposta.model_validate(analise).model_dump(mode="json"), 200
 
@@ -70,5 +80,10 @@ def buscar_analise(path: AnalisePath):
     responses={204: None, 404: ErroResposta},
 )
 def remover_analise(path: AnalisePath):
+    """Removo uma análise do histórico.
+
+    A remoção é definitiva e não tem corpo na resposta (204). Responde 404 quando a
+    análise não existe.
+    """
     _servico().remover(path.analise_id)
     return "", 204

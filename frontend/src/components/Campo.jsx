@@ -3,15 +3,19 @@
  * para o formulário não precisar repetir o mesmo JSX dezessete vezes.
  */
 import { CAMPOS_NUMERICOS, CAMPOS_SELECAO } from "../constants/camposCliente";
+import { InfoCampo } from "./InfoCampo";
 
 export function Campo({ nome, valor, aoAlterar }) {
   const id = `campo-${nome}`;
 
   if (nome in CAMPOS_SELECAO) {
-    const { rotulo, opcoes } = CAMPOS_SELECAO[nome];
+    const { rotulo, info, opcoes } = CAMPOS_SELECAO[nome];
     return (
       <div className="campo">
-        <label htmlFor={id}>{rotulo}</label>
+        <div className="campo__cabecalho">
+          <label htmlFor={id}>{rotulo}</label>
+          <InfoCampo id={id} texto={info} />
+        </div>
         <select id={id} value={valor} onChange={(evento) => aoAlterar(nome, evento.target.value)}>
           {Object.entries(opcoes).map(([valorOpcao, rotuloOpcao]) => (
             <option key={valorOpcao} value={valorOpcao}>
@@ -23,10 +27,13 @@ export function Campo({ nome, valor, aoAlterar }) {
     );
   }
 
-  const { rotulo, min, max, passo = 1, ajuda } = CAMPOS_NUMERICOS[nome];
+  const { rotulo, info, min, max, passo = 1, ajuda } = CAMPOS_NUMERICOS[nome];
   return (
     <div className="campo">
-      <label htmlFor={id}>{rotulo}</label>
+      <div className="campo__cabecalho">
+        <label htmlFor={id}>{rotulo}</label>
+        <InfoCampo id={id} texto={info} />
+      </div>
       <input
         id={id}
         type="number"

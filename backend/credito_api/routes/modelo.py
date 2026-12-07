@@ -16,5 +16,9 @@ modelo_bp = APIBlueprint("modelo", __name__, url_prefix="/api/v1/modelo", abp_ta
 
 @modelo_bp.get("", summary="Consultar o modelo em uso", responses={200: ModeloResposta})
 def consultar_modelo():
+    """Devolvo a versão, os hiperparâmetros e as métricas de teste do modelo carregado.
+
+    Também devolvo os critérios de aceitação da US01, que o PyTest usa como mínimo.
+    """
     metadados = current_app.extensions["analise_service"].informacoes_modelo()
     return ModeloResposta.model_validate(metadados).model_dump(mode="json"), 200

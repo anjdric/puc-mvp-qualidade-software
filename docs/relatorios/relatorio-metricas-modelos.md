@@ -3,6 +3,11 @@
 | Item | Valor |
 |---|---|
 | Sistema | MVP Análise de Risco de Crédito |
+| Instituição | PUC-Rio |
+| Curso | Pós-graduação em Engenharia de Software |
+| Sprint | Qualidade de Software, Segurança e Sistemas Inteligentes |
+| Autor | Paulo Cesar Luna |
+| Contato | anjdric@gmail.com |
 | Dataset | Statlog German Credit Data (UCI) |
 | Notebook | `notebook/mvp_analise_credito.ipynb` |
 | Versão do modelo | 1.0.0 (SVM RBF) |
