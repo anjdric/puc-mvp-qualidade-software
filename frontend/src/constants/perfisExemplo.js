@@ -820,15 +820,27 @@ const SOBRENOMES = [
   "Silva",
   "Souza",
 ];
-const PARTICULAS = ["", "", "da ", "de ", "dos "];
+// Partícula que combina com cada sobrenome ("da Costa", "dos Santos"); os demais vão sem.
+const PARTICULAS = {
+  Almeida: "de",
+  Costa: "da",
+  Oliveira: "de",
+  Rocha: "da",
+  Santos: "dos",
+  Silva: "da",
+  Souza: "de",
+};
 
 function sortear(lista) {
   return lista[Math.floor(Math.random() * lista.length)];
 }
 
 export function gerarNome() {
-  const sobrenomes = [sortear(SOBRENOMES), sortear(SOBRENOMES)];
-  return `${sortear(PRIMEIROS_NOMES)} ${sortear(PARTICULAS)}${sobrenomes.join(" ")}`;
+  const primeiro = sortear(SOBRENOMES);
+  const ultimo = sortear(SOBRENOMES.filter((sobrenome) => sobrenome !== primeiro));
+  // Em metade dos nomes, o sobrenome do meio leva a partícula, quando ele tem uma.
+  const particula = Math.random() < 0.5 ? PARTICULAS[primeiro] : undefined;
+  return [sortear(PRIMEIROS_NOMES), particula, primeiro, ultimo].filter(Boolean).join(" ");
 }
 
 /**
