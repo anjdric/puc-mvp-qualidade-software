@@ -395,6 +395,8 @@ Para apontar para outra API, copie `.env.example` para `.env.local` e ajuste `VI
   - 📄 **Campo.jsx**: um campo numérico ou de seleção, montado pela configuração.
   - 📄 **InfoCampo.jsx**: ícone ⓘ com a explicação do campo (mouse ou teclado).
   - 📄 **ResultadoAnalise.jsx**: resultado da última análise, com a confiança.
+  - 📄 **ModalResultado.jsx**: janela centralizada que aparece ao fim da análise, verde para baixo risco e vermelha para alto risco, com o primeiro nome, a confiança e uma mensagem. Fecha pelo botão, pela tecla Esc ou com um clique fora.
+  - 📄 **GeradorPerfil.jsx**: faixa "Gerar perfil (dados de simulação)", que preenche o formulário com um cliente real do conjunto de teste: bom pagador, mau pagador ou misto (50% para cada lado).
   - 📄 **PainelModelo.jsx**: modelo em uso e suas métricas.
   - 📄 **TabelaConversao.jsx**: valores de referência em DM e o equivalente em reais.
   - 📄 **HistoricoAnalises.jsx**: tabela das análises, com remoção.
@@ -403,7 +405,7 @@ Para apontar para outra API, copie `.env.example` para `.env.local` e ajuste `VI
 - 📁 **hooks/**: `useAnalises.js` (criar, listar, remover), `useModelo.js` e `useConversaoDm.js`.
 - 📁 **services/**: `apiClient.js` (fetch, URL base, erros), `analiseService.js` e `referenciaService.js` (uma função por rota).
 - 📁 **validacao/**: `validarAnalise.js`, as mesmas regras do schema da API, com mensagens em português e o rótulo de cada campo.
-- 📁 **constants/**: `camposCliente.js` (rótulos, explicações, limites e valores padrão de cada campo) e `autoria.js` (autor, contato, curso).
+- 📁 **constants/**: `camposCliente.js` (rótulos, explicações, limites e valores padrão de cada campo), `perfisExemplo.js` (perfis reais do conjunto de teste usados no "Gerar perfil") e `autoria.js` (autor, contato, curso).
 - 📁 **styles/**: `global.css`, identidade visual em azul-marinho e dourado.
 - 📁 **assets/**: imagem de fundo do cabeçalho.
 

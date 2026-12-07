@@ -40,10 +40,13 @@ src/
 │  └─ useConversaoDm.js     tabela de conversão de DM para real
 ├─ constants/
 │  ├─ camposCliente.js      definição dos campos: rótulos, explicações, limites e valores padrão
+│  ├─ perfisExemplo.js      perfis reais do conjunto de teste para o "Gerar perfil"
 │  └─ autoria.js            autor, contato e curso exibidos no cabeçalho e no rodapé
 ├─ components/              componentes de apresentação
 │  ├─ Cabecalho.jsx         banner PUC-Rio MVP e nome do sistema
 │  ├─ SobreDataset.jsx      explicação do dataset German Credit
+│  ├─ GeradorPerfil.jsx     preenche o formulário com um perfil de bom, mau pagador ou misto
+│  ├─ ModalResultado.jsx    janela centralizada com o resultado (verde ou vermelho)
 │  ├─ InfoCampo.jsx         ícone de informação com a explicação de cada campo
 │  ├─ TabelaConversao.jsx   referência de DM em reais
 │  ├─ Rodape.jsx            rodapé fixo com a autoria

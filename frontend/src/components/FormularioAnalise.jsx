@@ -23,8 +23,12 @@ import { InfoCampo } from "./InfoCampo";
 // Ordem em que os campos aparecem na tela, para listar as pendências na mesma ordem.
 const ORDEM_CAMPOS = ["nome_cliente", ...SECOES_FORMULARIO.flatMap((secao) => secao.campos)];
 
-export function FormularioAnalise({ aoEnviar, enviando }) {
-  const [valores, setValores] = useState(valoresIniciais);
+// `perfil` vem da faixa "Gerar perfil". O App troca a `key` do formulário a cada perfil
+// gerado, então o formulário recomeça já preenchido com ele, sem precisar de efeito.
+export function FormularioAnalise({ aoEnviar, enviando, perfil }) {
+  const [valores, setValores] = useState(() =>
+    perfil ? { ...valoresIniciais(), ...perfil } : valoresIniciais(),
+  );
   const [erros, setErros] = useState({});
   const [avisoAberto, setAvisoAberto] = useState(false);
 
@@ -76,7 +80,7 @@ export function FormularioAnalise({ aoEnviar, enviando }) {
   return (
     // noValidate: troco os balões nativos do navegador (que mostram um erro por vez)
     // pela minha validação, que lista todas as pendências de uma vez.
-    <form className="cartao formulario" onSubmit={enviar} noValidate>
+    <form id="nova-analise" className="cartao formulario" onSubmit={enviar} noValidate>
       <h2>Nova análise</h2>
       <p className="formulario__aviso">{AVISO_MOEDA}</p>
 
@@ -126,7 +130,8 @@ export function FormularioAnalise({ aoEnviar, enviando }) {
           </small>
         )}
         <small id="ajuda-nome" className="campo__ajuda">
-          O nome completo não é armazenado: a API guarda só o primeiro nome com as iniciais do resto (ex.: Maria S.) e um pseudônimo.
+          O nome completo não é armazenado: a API guarda só o primeiro nome com as iniciais do resto
+          (ex.: Maria S.) e um pseudônimo.
         </small>
       </div>
 
