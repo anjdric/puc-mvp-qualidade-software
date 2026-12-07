@@ -84,7 +84,7 @@ Os três cenários são verificados por `backend/tests/test_desempenho_modelo.py
 | Funcional | Exibir a versão e as métricas do modelo em uso |
 | Segurança | Não armazenar o nome do cliente (pseudônimo e iniciais) |
 | Segurança | Rejeitar qualquer valor fora do contrato antes de chegar ao modelo |
-| Segurança | Não usar atributos discriminatórios (sexo, estado civil, nacionalidade) |
+| Segurança | Não usar no modelo atributos que não medem a capacidade de pagar (sexo e estado civil, nacionalidade e telefone) |
 | Qualidade | Impedir a implantação de um modelo abaixo dos critérios de aceitação |
 | Usabilidade | Formulário com rótulos em português e valores padrão do perfil mais comum |
 
@@ -242,7 +242,7 @@ Dados de crédito são dados pessoais: combinados, identificam uma pessoa e afet
 | Prática | Como apliquei |
 |---|---|
 | Minimização (LGPD, art. 6º, III) | Removi sexo/estado civil, nacionalidade e telefone antes de treinar ([ADR-003](ADR-003-dataset-e-minimizacao.md)) |
-| Não discriminação (LGPD, art. 6º, IX) | Os atributos removidos são justamente os discriminatórios |
+| Não discriminação (LGPD, art. 6º, IX) | Sexo e estado civil e nacionalidade ficaram fora: são condições pessoais ou de origem, não de comportamento financeiro |
 | Anonimização para treino | Num cenário real, os dados de treino sairiam do sistema transacional sem nome, CPF ou conta (notebook, seção 10) |
 | Generalização (k-anonimato) | Idade em faixas e valor em intervalos dificultam a reidentificação pela combinação de atributos |
 

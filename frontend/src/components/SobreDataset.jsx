@@ -6,6 +6,24 @@ const FATOS = [
   { valor: "70 / 30", rotulo: "% de bons e maus pagadores" },
 ];
 
+// Explico cada atributo removido com o seu motivo, em vez de uma frase genérica.
+const REMOVIDOS = [
+  {
+    atributo: "Sexo e estado civil",
+    motivo:
+      "condições pessoais que não medem a capacidade de pagar. Mantê-las permitiria tratar de forma diferente clientes com o mesmo histórico financeiro (LGPD, art. 6º, IX).",
+  },
+  {
+    atributo: "Nacionalidade",
+    motivo: "indica a origem do cliente, não o seu comportamento financeiro (LGPD, art. 6º, IX).",
+  },
+  {
+    atributo: "Telefone",
+    motivo:
+      "só indica se há telefone registrado no nome do cliente; não tem relação com o risco e seria um dado guardado sem necessidade (LGPD, art. 6º, III).",
+  },
+];
+
 export function SobreDataset() {
   return (
     <section className="cartao sobre" aria-labelledby="titulo-sobre">
@@ -26,9 +44,15 @@ export function SobreDataset() {
           </p>
           <p>
             A partir desses dados, o sistema prevê se um novo cliente tende a ser{" "}
-            <strong>bom ou mau pagador</strong>. Retirei do treino sexo, estado civil, nacionalidade
-            e telefone, para o modelo não decidir com base em critérios discriminatórios.
+            <strong>bom ou mau pagador</strong>. Três atributos do dataset ficaram fora do modelo:
           </p>
+          <ul className="sobre__removidos">
+            {REMOVIDOS.map(({ atributo, motivo }) => (
+              <li key={atributo}>
+                <strong>{atributo}:</strong> {motivo}
+              </li>
+            ))}
+          </ul>
         </div>
         <dl className="sobre__fatos">
           {FATOS.map(({ valor, rotulo }) => (

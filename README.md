@@ -321,7 +321,10 @@ O modelo fica embarcado no back-end, como o enunciado pede. A aplicação não t
 
 ### Segurança
 
-- **Minimização de dados:** sexo, estado civil, nacionalidade e telefone ficaram fora do modelo.
+- **Minimização de dados:** três atributos do dataset ficaram fora do modelo, cada um por um motivo:
+  - **Sexo e estado civil** (um único atributo no dataset): são condições pessoais e não medem a capacidade de pagar. Mantê-los permitiria tratar de forma diferente clientes com o mesmo histórico financeiro (LGPD, art. 6º, IX, não discriminação).
+  - **Nacionalidade** (trabalhador estrangeiro): indica a origem do cliente, não o seu comportamento financeiro (LGPD, art. 6º, IX).
+  - **Telefone**: só indica se há telefone registrado no nome do cliente; não tem relação com o risco e seria um dado coletado sem necessidade (LGPD, art. 6º, III).
 - **Pseudonimização:** o nome do cliente vira um HMAC-SHA256 com chave secreta e as iniciais; o nome nunca é gravado.
 - **Validação estrita:** a API rejeita campo desconhecido, valor fora da faixa e categoria inválida, e o erro não devolve os dados enviados.
 - **Integridade do modelo:** o hash SHA-256 do artefato é conferido antes de carregar.

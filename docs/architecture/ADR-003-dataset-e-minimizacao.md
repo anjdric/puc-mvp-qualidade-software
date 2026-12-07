@@ -12,7 +12,13 @@ O enunciado pede um dataset de classificação que não tenha sido usado na disc
 
 Uso o **Statlog German Credit Data** (UCI): 1.000 clientes, 20 atributos, classificação em bom ou mau pagador. Ele conversa com o exemplo de crédito da aula 1, gera um formulário que qualquer pessoa entende e tem dados pessoais reais, o que dá substância à parte de segurança.
 
-Removo três atributos antes de treinar: `sexo_estado_civil`, `trabalhador_estrangeiro` e `telefone`. Os dois primeiros são critérios discriminatórios (LGPD, art. 6º, IX) e o terceiro não tem relação com a capacidade de pagamento. O modelo usa as 17 features restantes.
+Removo três atributos antes de treinar. O modelo usa as 17 features restantes.
+
+| Atributo removido | Motivo |
+|---|---|
+| `sexo_estado_civil` (sexo e estado civil, num único atributo) | Condições pessoais que não medem a capacidade de pagar; mantê-las permitiria tratar de forma diferente clientes com o mesmo histórico financeiro (LGPD, art. 6º, IX, não discriminação) |
+| `trabalhador_estrangeiro` (nacionalidade) | Indica a origem do cliente, não o seu comportamento financeiro (LGPD, art. 6º, IX) |
+| `telefone` | Só indica se há telefone registrado; não tem relação com o risco e seria um dado coletado sem necessidade (LGPD, art. 6º, III) |
 
 ## 3. Alternativas descartadas
 
@@ -21,7 +27,7 @@ Removo três atributos antes de treinar: `sexo_estado_civil`, `trabalhador_estra
 | Heart Failure Clinical Records | dado de saúde é sensível e o formulário fica técnico demais para o vídeo |
 | Obesity Levels | multiclasse com parte dos dados sintéticos (SMOTE), o que enfraquece a análise |
 | Breast Cancer Wisconsin | já é muito usado em aula e as features não fazem sentido num formulário |
-| Manter todos os 20 atributos | inclui critérios discriminatórios e dado sem relação com crédito |
+| Manter todos os 20 atributos | inclui condições pessoais e um dado sem relação com o risco de crédito |
 
 ## 4. Consequências
 

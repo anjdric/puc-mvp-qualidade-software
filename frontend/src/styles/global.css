@@ -473,6 +473,16 @@ h2 {
   margin-bottom: 0;
 }
 
+.sobre__removidos {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.6;
+}
+
+.sobre__removidos li + li {
+  margin-top: 6px;
+}
+
 .sobre__fatos {
   display: grid;
   grid-template-columns: 1fr 1fr;
