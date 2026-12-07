@@ -39,6 +39,12 @@ class Config:
     CAMINHO_MODELO = Path(os.getenv("CAMINHO_MODELO", PASTA_ARTEFATOS / "modelo_credito.joblib"))
     CAMINHO_METADADOS = Path(os.getenv("CAMINHO_METADADOS", PASTA_ARTEFATOS / "modelo_credito.metadata.json"))
 
+    # Conjunto de referência (o teste do notebook) que a API usa na subida para validar
+    # o modelo contra os critérios da US01. É o mesmo arquivo que o PyTest usa.
+    CAMINHO_DADOS_REFERENCIA = Path(
+        os.getenv("CAMINHO_DADOS_REFERENCIA", PASTA_BACKEND / "tests" / "dados" / "dados_teste_referencia.csv")
+    )
+
     @classmethod
     def validar(cls, config: dict) -> None:
         """Confiro, na subida, as configurações sem as quais a API não pode rodar."""

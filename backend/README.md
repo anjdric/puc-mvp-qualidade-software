@@ -45,7 +45,7 @@ O banco é um SQLite em `instance/analises.sqlite3`, com as tabelas `analises` e
 ## Testes e qualidade
 
 ```bash
-python -m pytest     # 28 testes: desempenho do modelo, contrato, API, pseudonimização e conversão
+python -m pytest     # 38 testes: desempenho do modelo, trava da subida, contrato, API, pseudonimização e conversão
 ruff check .         # lint
 ruff format .        # formatação
 ```

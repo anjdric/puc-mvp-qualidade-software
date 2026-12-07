@@ -1,6 +1,6 @@
 # ADR-009: Teste de desempenho com dados de referência e limites no próprio teste
 
-**Data:** 06/12/2026 · **Status:** ✅ Aceita · **Tipo:** Qualidade
+**Data:** 06/12/2026 · **Status:** ✅ Aceita, complementada pelo [ADR-010](ADR-010-trava-automatica-e-ci.md) · **Tipo:** Qualidade
 
 ## 1. Contexto
 
@@ -26,7 +26,7 @@ O enunciado pede um teste PyTest que impeça a implantação de um modelo que n�
 
 ## 4. Consequências
 
-- Trocar o arquivo do modelo por um pior faz a suíte falhar.
+- Trocar o arquivo do modelo por um pior faz a suíte falhar. Como o teste dependia de alguém rodá-lo, o [ADR-010](ADR-010-trava-automatica-e-ci.md) levou a mesma validação para a subida da API e para o CI.
 - Não retreino o modelo final com 100% dos dados, abrindo mão de 20% dos exemplos em troca de um teste honesto.
 
 ## Fontes

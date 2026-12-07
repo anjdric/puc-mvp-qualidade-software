@@ -57,9 +57,9 @@ No vídeo, uso os botões de **Gerar perfil**. Se preferir preencher à mão, us
 
 ### 7. Como um modelo novo entra na aplicação (2:12 a 2:55)
 
-**Tela:** no GitHub, `docs/architecture/ADR-005-modelo-embarcado.md`; depois a pasta `backend/credito_api/ml/artefatos` (VS Code ou GitHub); por fim o terminal na pasta `backend`, rodando `python -m pytest -v` até aparecer tudo passando.
+**Tela:** no GitHub, `docs/architecture/ADR-005-modelo-embarcado.md`; depois a pasta `backend/credito_api/ml/artefatos` (VS Code ou GitHub); por fim o selo verde do CI no README do GitHub e o selo **Validado** no painel **Modelo em uso**.
 
-> E como um modelo novo entra na aplicação? Não existe tela de upload, e isso é de propósito: o arquivo joblib pode executar código quando é carregado, então aceitar um modelo enviado pela tela abriria uma porta no servidor. O modelo só entra copiado para a pasta do back-end, pelo repositório, e a API confere o hash do arquivo antes de carregar. E antes disso roda o PyTest: ele carrega o modelo novo, testa nos duzentos clientes que o modelo nunca viu e confere os três critérios. Passou, o modelo entra. Falhou, fica de fora.
+> E como um modelo novo entra na aplicação? Não existe tela de upload, e isso é de propósito: o arquivo joblib pode executar código quando é carregado, então aceitar um modelo enviado pela tela abriria uma porta no servidor. O modelo só entra copiado para a pasta do back-end, pelo repositório, e a API confere o hash do arquivo antes de carregar. E tem trava automática: a API se recusa a usar um modelo que não passa nos critérios, testando nos duzentos clientes que ele nunca viu, e o CI roda o PyTest a cada push. Passou, o modelo entra. Falhou, fica de fora.
 
 ### 8. Fechamento (2:55 a 3:00)
 

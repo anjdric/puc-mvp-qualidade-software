@@ -21,6 +21,7 @@
 |---|---|---|---|
 | 1.0 | 07/12/2026 | Paulo Cesar Luna | Versão inicial para a entrega do MVP |
 | 1.1 | 07/12/2026 | Paulo Cesar Luna | Contato no cabeçalho, conversão de DM salva no SQLite, rota de referências, troca do modelo pelo pacote zip e 28 testes |
+| 1.2 | 07/12/2026 | Paulo Cesar Luna | Trava automática do modelo na subida da API, CI no GitHub Actions e 38 testes (ADR-010) |
 
 ### Aprovação
 
@@ -56,7 +57,7 @@ Construí um sistema que classifica o risco de crédito de um cliente como **bai
 | Treinamento | Compara KNN, Árvore, Naive Bayes e SVM no dataset German Credit, otimiza hiperparâmetros e exporta o melhor modelo | `notebook/` |
 | Sistema | API Flask que carrega o modelo exportado, valida a entrada, classifica e registra a análise sem guardar o nome; front-end React para o analista | `backend/`, `frontend/` |
 
-O modelo escolhido é o **SVM com kernel RBF**: acurácia balanceada de 0,757 no teste, com 80% dos maus pagadores identificados e 71% dos bons aprovados. É o único dos quatro algoritmos que atende os três critérios de aceitação da história US01. Um teste PyTest com limites fixos impede que um modelo pior seja implantado.
+O modelo escolhido é o **SVM com kernel RBF**: acurácia balanceada de 0,757 no teste, com 80% dos maus pagadores identificados e 71% dos bons aprovados. É o único dos quatro algoritmos que atende os três critérios de aceitação da história US01. A API valida o modelo ao subir e bloqueia as análises de um modelo abaixo dos critérios; o mesmo teste roda no PyTest e no CI a cada push.
 
 ![Tela principal do sistema](imagens/06-tela-principal.png)
 
@@ -204,6 +205,7 @@ O notebook exporta três artefatos: o pipeline completo (`modelo_credito.joblib`
 | [ADR-007](ADR-007-frontend-react-vite.md) | Front-end em React com Vite | Arquitetura do front-end | ✅ Aceita |
 | [ADR-008](ADR-008-pseudonimizacao.md) | Pseudonimizar o cliente com HMAC-SHA256 | Segurança | ✅ Aceita |
 | [ADR-009](ADR-009-teste-de-desempenho.md) | Teste de desempenho com dados de referência e limites no próprio teste | Qualidade | ✅ Aceita |
+| [ADR-010](ADR-010-trava-automatica-e-ci.md) | Trava automática do modelo na subida da API e CI a cada push | Qualidade | ✅ Aceita |
 
 ## 8. Tecnologias
 
@@ -252,7 +254,7 @@ Dados de crédito são dados pessoais: combinados, identificam uma pessoa e afet
 |---|---|
 | Viés contra um grupo | Medi a taxa de alto risco por faixa de idade: 57% até 25 anos contra 29% acima de 40. Fica registrado como ponto de atenção |
 | Arquivo do modelo trocado ou corrompido | O back-end confere o SHA-256 dos metadados antes de carregar, porque o `joblib` executa código ao desserializar |
-| Modelo pior implantado | Teste de desempenho com limites fixos no código do teste ([ADR-009](ADR-009-teste-de-desempenho.md)) |
+| Modelo pior implantado | A API valida o modelo ao subir e responde 503 nas análises se ele não atender a US01; o PyTest roda no CI a cada push ([ADR-009](ADR-009-teste-de-desempenho.md), [ADR-010](ADR-010-trava-automatica-e-ci.md)) |
 | Incompatibilidade de versão | Versão do scikit-learn fixada e conferida por teste |
 
 ### 10.3 Aplicação
@@ -274,12 +276,13 @@ Dados de crédito são dados pessoais: combinados, identificam uma pessoa e afet
 | Arquivo | O que verifica | Por quê |
 |---|---|---|
 | `test_desempenho_modelo.py` | Recall de mau pagador ≥ 0,70, recall de bom pagador ≥ 0,65, acurácia balanceada ≥ 0,70, modelo não trivial | Barrar a implantação de um modelo pior |
+| `test_trava_modelo.py` | A API aprova o modelo bom e bloqueia (503) um modelo ruim ou sem dados de referência | Garantir a trava mesmo sem ninguém rodar o PyTest |
 | `test_contrato_modelo.py` | Categorias e features da API iguais às do modelo, versão do scikit-learn, recusa de modelo adulterado, formato da predição | Evitar que modelo e API saiam de sincronia |
 | `test_api_analises.py` | CRUD, validação de entradas inválidas, ausência de dados pessoais nas respostas | Garantir o contrato HTTP e as regras de segurança |
 | `test_pseudonimizacao.py` | Pseudônimo estável, dependente da chave e irreversível sem ela | Garantir a proteção do nome |
 | `test_conversao.py` | Cotação gravada no SQLite, taxa fixa DM/euro e valores convertidos | Garantir que a tabela de referência em reais está correta |
 
-São 28 testes, todos passando. O teste de contrato já se pagou no desenvolvimento: detectou que a documentação da UCI prevê a finalidade "férias", mas nenhum cliente da base tem esse valor; a API aceitava uma categoria que o modelo nunca viu, e corrigi o schema.
+São 38 testes, todos passando, e o CI do GitHub Actions roda a suíte, o Ruff, o ESLint, o Prettier e o build a cada push na `main`. O teste de contrato já se pagou no desenvolvimento: detectou que a documentação da UCI prevê a finalidade "férias", mas nenhum cliente da base tem esse valor; a API aceitava uma categoria que o modelo nunca viu, e corrigi o schema.
 
 | Parte | Ferramenta | Comando |
 |---|---|---|
@@ -317,7 +320,7 @@ O MVP roda localmente: o navegador acessa o front-end Vite (porta 5173), que cha
 | `DATABASE_URL` | `backend/.env` (opcional) | Banco diferente do SQLite padrão |
 | `VITE_API_URL` | `frontend/.env` | URL base da API |
 
-Para trocar o modelo: reexecuto o notebook, extraio na raiz do repositório o `artefatos_modelo_credito.zip` que ele gera (o pacote já traz as pastas `backend/credito_api/ml/artefatos/` e `backend/tests/dados/`) e rodo `python -m pytest`. Se o novo modelo não atender os critérios, a suíte falha e ele não deve ser implantado.
+Para trocar o modelo: reexecuto o notebook, extraio na raiz do repositório o `artefatos_modelo_credito.zip` que ele gera (o pacote já traz as pastas `backend/credito_api/ml/artefatos/` e `backend/tests/dados/`) e rodo `python -m pytest`. Se o novo modelo não atender os critérios, a suíte falha, o CI fica vermelho e a API, ao subir, bloqueia as análises com 503 ([ADR-010](ADR-010-trava-automatica-e-ci.md)).
 
 ## 14. Riscos e evolução
 

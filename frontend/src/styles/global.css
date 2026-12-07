@@ -432,6 +432,23 @@ h2 {
   margin: 0 0 var(--espaco);
 }
 
+.painel-modelo__selo {
+  padding: 8px 10px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  border-left: 4px solid;
+}
+
+.painel-modelo__selo--ok {
+  color: var(--baixo-risco);
+  background: var(--baixo-risco-fundo);
+}
+
+.painel-modelo__selo--bloqueado {
+  color: var(--alto-risco);
+  background: var(--alto-risco-fundo);
+}
+
 .painel-modelo dl {
   display: grid;
   gap: 8px;

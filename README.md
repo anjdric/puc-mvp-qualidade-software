@@ -10,6 +10,8 @@
 
 **Disciplina**: Sprint: Qualidade de Software, Segurança e Sistemas Inteligentes
 
+[![CI](https://github.com/anjdric/puc-mvp-qualidade-software/actions/workflows/ci.yml/badge.svg)](https://github.com/anjdric/puc-mvp-qualidade-software/actions/workflows/ci.yml)
+
 **Autor**: _Paulo Cesar Luna_
 
 **Contato**: anjdric@gmail.com
@@ -22,7 +24,7 @@ Sistema que classifica o risco de crédito de um cliente como **baixo** (bom pag
 
 Um notebook treina e compara quatro algoritmos no dataset German Credit e exporta o melhor. A API Flask carrega esse modelo e registra cada análise no SQLite **sem guardar o nome do cliente**. O analista usa a tela em React.
 
-O modelo escolhido é um **SVM com kernel RBF**: acurácia balanceada de **0,757** no teste, **80%** dos maus pagadores identificados e **71%** dos bons aprovados. Um teste PyTest impede a implantação de qualquer modelo abaixo desses critérios.
+O modelo escolhido é um **SVM com kernel RBF**: acurácia balanceada de **0,757** no teste, **80%** dos maus pagadores identificados e **71%** dos bons aprovados. A API valida o modelo toda vez que sobe e bloqueia as análises de um modelo abaixo desses critérios; o mesmo teste roda no PyTest e no CI a cada push ([ADR-010](docs/architecture/ADR-010-trava-automatica-e-ci.md)).
 
 ![Tela principal](docs/architecture/imagens/06-tela-principal.png)
 
@@ -176,7 +178,7 @@ Dos 60 maus pagadores do teste, o SVM identifica 48; dos 140 bons, aprova 100. A
 | **Endereço** | http://localhost:5000 |
 | **Documentação da API** | http://localhost:5000/openapi/swagger (Swagger) · /openapi/redoc · /openapi/rapidoc |
 | **Banco** | SQLite em `backend/instance/analises.sqlite3` (tabelas `analises` e `cotacoes`) |
-| **Testes** | 28 testes PyTest, incluindo o portão de qualidade do modelo · padrão de código com Ruff |
+| **Testes** | 38 testes PyTest, incluindo o portão de qualidade do modelo e a trava da subida · padrão de código com Ruff · CI no GitHub Actions |
 | **Arquitetura** | Rotas → serviços → repositórios, com o modelo isolado num adaptador |
 | **Documentação** | [README do back-end](backend/README.md) |
 
@@ -194,7 +196,7 @@ python -c "import secrets; print(secrets.token_hex(32))"
 Cole a chave impressa em `CHAVE_PSEUDONIMIZACAO`, no `backend/.env`, e rode:
 
 ```powershell
-python -m pytest                    # 28 testes
+python -m pytest                    # 38 testes
 flask run                           # API em http://localhost:5000
 ```
 
@@ -298,7 +300,7 @@ Fica em `backend/instance/analises.sqlite3` e é criado automaticamente na prime
 
 ### Trocar o modelo treinado
 
-O modelo fica embarcado no back-end, como o enunciado pede. A aplicação não tem tela de upload de propósito: o `.joblib` é um pickle, e carregar um pickle enviado por usuário executaria código no servidor ([ADR-005](docs/architecture/ADR-005-modelo-embarcado.md)). A troca usa o PyTest como portão de qualidade ([ADR-009](docs/architecture/ADR-009-teste-de-desempenho.md)):
+O modelo fica embarcado no back-end, como o enunciado pede. A aplicação não tem tela de upload de propósito: o `.joblib` é um pickle, e carregar um pickle enviado por usuário executaria código no servidor ([ADR-005](docs/architecture/ADR-005-modelo-embarcado.md)). A troca tem dois portões automáticos: o PyTest no CI e a validação que a API faz ao subir ([ADR-009](docs/architecture/ADR-009-teste-de-desempenho.md), [ADR-010](docs/architecture/ADR-010-trava-automatica-e-ci.md)):
 
 1. **Treinar.** Rode o notebook no Colab até o fim. No começo, ele instala a mesma versão do scikit-learn do back-end.
 2. **Baixar.** No fim da seção 9, o Colab baixa um único arquivo, `artefatos_modelo_credito.zip`. Se o download não começar, baixe-o pelo painel **Arquivos** do Colab.
@@ -315,9 +317,9 @@ O modelo fica embarcado no back-end, como o enunciado pede. A aplicação não t
    Expand-Archive -Force $HOME\Downloads\artefatos_modelo_credito.zip .
    ```
 
-4. **Validar.** Na pasta `backend`, rode `python -m pytest`. Se o modelo novo não atingir recall de mau pagador ≥ 0,70, recall de bom pagador ≥ 0,65 e acurácia balanceada ≥ 0,70, os testes falham e ele **não deve ser implantado**; volte ao anterior com `git checkout -- backend/credito_api/ml/artefatos backend/tests/dados`.
-5. **Reiniciar a API** (`Ctrl+C` e `flask run`). Na subida, ela confere o hash SHA-256 antes de carregar o modelo.
-6. **Conferir** no painel **Modelo em uso** se a versão e as métricas são as do modelo novo.
+4. **Validar.** Na pasta `backend`, rode `python -m pytest`. Se o modelo novo não atingir recall de mau pagador ≥ 0,70, recall de bom pagador ≥ 0,65 e acurácia balanceada ≥ 0,70, os testes falham, o CI fica vermelho e, mesmo que a API seja reiniciada assim, ela **bloqueia as análises** (503) até o modelo ser trocado; volte ao anterior com `git checkout -- backend/credito_api/ml/artefatos backend/tests/dados`.
+5. **Reiniciar a API** (`Ctrl+C` e `flask run`). Na subida, ela confere o hash SHA-256 antes de carregar o modelo e depois valida o modelo nos 200 clientes de referência.
+6. **Conferir** no painel **Modelo em uso** se a versão e as métricas são as do modelo novo e se aparece o selo **Validado**.
 
 ### Segurança
 
@@ -427,13 +429,13 @@ Para apontar para outra API, copie `.env.example` para `.env.local` e ajuste `VI
 |---|---|
 | [Documento de arquitetura](docs/architecture/documento-arquitetura.md) ([PDF](docs/architecture/entrega/)) | Requisitos, C4, 4+1, tecnologias, segurança, qualidade, métricas e riscos |
 | [Apresentação dos resultados (PDF)](docs/architecture/entrega/MVP-Analise-Credito-Apresentacao-Resultados.pdf) | Cada etapa do modelo, sem código: problema e critérios, dados, preparação, otimização, comparação, custo dos erros, segurança, viés e conclusão, com os gráficos e as métricas do notebook |
-| [ADRs](docs/architecture/) | ADR-001 a ADR-009 |
+| [ADRs](docs/architecture/) | ADR-001 a ADR-010 |
 | [Relatório de métricas](docs/relatorios/relatorio-metricas-modelos.md) | Comparação completa dos quatro modelos |
 | [Roteiro do vídeo](docs/roteiro/roteiro-video.md) | Roteiro da apresentação de 3 minutos |
 
 #### 📂 `/docs`
 
-- 📁 **architecture/**: `documento-arquitetura.md` (C4, 4+1, segurança, qualidade, métricas, riscos), ADR-001 a ADR-009, `imagens/` com diagramas e telas e `entrega/` com os PDFs do documento de arquitetura e da apresentação dos resultados.
+- 📁 **architecture/**: `documento-arquitetura.md` (C4, 4+1, segurança, qualidade, métricas, riscos), ADR-001 a ADR-010, `imagens/` com diagramas e telas e `entrega/` com os PDFs do documento de arquitetura e da apresentação dos resultados.
 - 📁 **relatorios/**: `relatorio-metricas-modelos.md` e os gráficos do treinamento.
 - 📁 **roteiro/**: roteiro do vídeo de 3 minutos.
 
@@ -454,10 +456,10 @@ Para apontar para outra API, copie `.env.example` para `.env.local` e ajuste `VI
 |---|---|
 | Notebook com carga por URL, holdout, normalização e padronização, KNN, Árvore, Naive Bayes, SVM, otimização, comparação e exportação | [`notebook/mvp_analise_credito.ipynb`](notebook/mvp_analise_credito.ipynb) · [Abrir no Colab](https://colab.research.google.com/github/anjdric/puc-mvp-qualidade-software/blob/main/notebook/mvp_analise_credito.ipynb) |
 | Aplicação full stack com o modelo embarcado no back-end | [`backend/`](backend/) e [`frontend/`](frontend/) |
-| Teste PyTest que barra um modelo abaixo dos requisitos | [`backend/tests/test_desempenho_modelo.py`](backend/tests/test_desempenho_modelo.py) |
+| Teste PyTest que barra um modelo abaixo dos requisitos | [`backend/tests/test_desempenho_modelo.py`](backend/tests/test_desempenho_modelo.py), [`test_trava_modelo.py`](backend/tests/test_trava_modelo.py) e o [CI](.github/workflows/ci.yml) a cada push |
 | Reflexão sobre desenvolvimento seguro | Seção 10 do notebook e seção 10 do [documento de arquitetura](docs/architecture/documento-arquitetura.md) |
 | Análise de resultados | Seção 11 do notebook e [relatório de métricas](docs/relatorios/relatorio-metricas-modelos.md) |
-| Documentação e decisões | [Documento de arquitetura](docs/architecture/documento-arquitetura.md) ([PDF](docs/architecture/entrega/)) e ADR-001 a ADR-009 |
+| Documentação e decisões | [Documento de arquitetura](docs/architecture/documento-arquitetura.md) ([PDF](docs/architecture/entrega/)) e ADR-001 a ADR-010 |
 | Vídeo de até 3 minutos | Link a ser incluído aqui · [roteiro](docs/roteiro/roteiro-video.md) |
 
 ## 📌 Dataset

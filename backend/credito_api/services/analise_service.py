@@ -10,6 +10,7 @@ import logging
 from typing import Any
 
 from credito_api.ml.classificador import ClassificadorCredito
+from credito_api.ml.validacao import ModeloReprovadoError, ResultadoValidacao
 from credito_api.models.analise import Analise
 from credito_api.repositories.analise_repository import AnaliseRepository
 from credito_api.seguranca.pseudonimizacao import Pseudonimizador
@@ -29,13 +30,21 @@ class AnaliseService:
         classificador: ClassificadorCredito,
         repositorio: AnaliseRepository,
         pseudonimizador: Pseudonimizador,
+        validacao: ResultadoValidacao,
     ) -> None:
         self._classificador = classificador
         self._repositorio = repositorio
         self._pseudonimizador = pseudonimizador
+        self._validacao = validacao
 
     def analisar(self, nome_cliente: str, dados_cliente: dict[str, Any]) -> Analise:
         """Classifico o cliente, registro a análise e devolvo o registro salvo."""
+        # Trava automática: um modelo reprovado na validação da subida não classifica ninguém.
+        if not self._validacao.aprovado:
+            raise ModeloReprovadoError(
+                "O modelo carregado não atende os critérios de aceitação da US01 e foi bloqueado: "
+                + "; ".join(self._validacao.falhas)
+            )
         predicao = self._classificador.prever(dados_cliente)
 
         analise = Analise(
@@ -67,4 +76,4 @@ class AnaliseService:
         logger.info("Análise %s removida", analise_id)
 
     def informacoes_modelo(self) -> dict[str, Any]:
-        return self._classificador.metadados
+        return {**self._classificador.metadados, "validacao": self._validacao.como_dict()}

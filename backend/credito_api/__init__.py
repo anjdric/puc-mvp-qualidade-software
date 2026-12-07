@@ -7,6 +7,7 @@ desenvolvimento, e concentra num só lugar a ligação entre as peças
 (a "composition root" da injeção de dependência).
 """
 
+import logging
 import os
 from pathlib import Path
 
@@ -19,6 +20,7 @@ from credito_api.config import CONFIGURACOES, Config
 from credito_api.extensions import db
 from credito_api.logging_config import configurar_logging
 from credito_api.ml.classificador import ClassificadorCredito
+from credito_api.ml.validacao import ModeloReprovadoError, ResultadoValidacao, validar_arquivo
 from credito_api.repositories.analise_repository import AnaliseRepository
 from credito_api.repositories.cotacao_repository import CotacaoRepository
 from credito_api.routes.analises import analises_bp
@@ -29,6 +31,8 @@ from credito_api.schemas.erro import ErroCampo, ErroResposta
 from credito_api.seguranca.pseudonimizacao import Pseudonimizador
 from credito_api.services.analise_service import AnaliseNaoEncontradaError, AnaliseService
 from credito_api.services.conversao_service import ConversaoService, CotacaoIndisponivelError
+
+logger = logging.getLogger(__name__)
 
 VERSAO_API = "1.0.0"
 
@@ -102,12 +106,33 @@ def _resposta_de_validacao(erro: ValidationError):
 def _registrar_servicos(app: OpenAPI) -> None:
     """Monto o serviço com as dependências concretas. O modelo é carregado uma vez só."""
     classificador = ClassificadorCredito(app.config["CAMINHO_MODELO"], app.config["CAMINHO_METADADOS"])
+    validacao = _validar_modelo(classificador, app.config["CAMINHO_DADOS_REFERENCIA"])
     app.extensions["analise_service"] = AnaliseService(
         classificador=classificador,
         repositorio=AnaliseRepository(),
         pseudonimizador=Pseudonimizador(app.config["CHAVE_PSEUDONIMIZACAO"]),
+        validacao=validacao,
     )
     app.extensions["conversao_service"] = ConversaoService(repositorio=CotacaoRepository())
+
+
+def _validar_modelo(classificador: ClassificadorCredito, caminho_dados: Path) -> ResultadoValidacao:
+    """Trava automática da subida: confiro o modelo contra os critérios da US01 antes de servir.
+
+    Não depende de ninguém lembrar de rodar o PyTest. Se o modelo for reprovado, a API
+    sobe (para o analista ver o motivo em /api/v1/modelo), mas a rota de análise
+    responde 503 e nenhum cliente é classificado por ele.
+    """
+    if not Path(caminho_dados).exists():
+        resultado = ResultadoValidacao(metricas={}, falhas=[f"dados de referência não encontrados em {caminho_dados}"])
+    else:
+        resultado = validar_arquivo(classificador, caminho_dados)
+
+    if resultado.aprovado:
+        logger.info("Modelo aprovado nos critérios da US01: %s", resultado.metricas)
+    else:
+        logger.error("Modelo REPROVADO nos critérios da US01 e bloqueado: %s", "; ".join(resultado.falhas))
+    return resultado
 
 
 def _registrar_rotas(app: OpenAPI) -> None:
@@ -123,6 +148,10 @@ def _registrar_tratamento_de_erros(app: OpenAPI) -> None:
     @app.errorhandler(AnaliseNaoEncontradaError)
     def analise_nao_encontrada(erro: AnaliseNaoEncontradaError):
         return ErroResposta(mensagem=str(erro)).model_dump(), 404
+
+    @app.errorhandler(ModeloReprovadoError)
+    def modelo_reprovado(erro: ModeloReprovadoError):
+        return ErroResposta(mensagem=str(erro)).model_dump(), 503
 
     @app.errorhandler(CotacaoIndisponivelError)
     def cotacao_indisponivel(erro: CotacaoIndisponivelError):

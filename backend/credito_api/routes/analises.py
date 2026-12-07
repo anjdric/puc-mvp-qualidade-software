@@ -32,7 +32,7 @@ def _servico() -> AnaliseService:
 @analises_bp.post(
     "",
     summary="Classificar o risco de um cliente",
-    responses={201: AnaliseResposta, 422: None},
+    responses={201: AnaliseResposta, 422: None, 503: ErroResposta},
 )
 def criar_analise(body: AnaliseEntrada):
     """Envio os dados do cliente ao modelo e registro a análise.
@@ -41,7 +41,8 @@ def criar_analise(body: AnaliseEntrada):
     O nome do cliente não é armazenado: ele vira um pseudônimo HMAC e o nome abreviado
     (primeiro nome e iniciais, como "Maria S.").
     Campos fora das faixas ou das categorias aceitas, ou campos desconhecidos,
-    recebem 422 com a lista dos erros.
+    recebem 422 com a lista dos erros. Se o modelo carregado tiver sido reprovado
+    nos critérios da US01 na subida da API, a análise é recusada com 503.
     """
     analise = _servico().analisar(body.nome_cliente, body.dados_do_modelo())
     return AnaliseResposta.model_validate(analise).model_dump(mode="json"), 201
