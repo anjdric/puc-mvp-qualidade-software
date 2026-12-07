@@ -24,6 +24,7 @@
   --fonte-numero: "IBM Plex Mono", Consolas, monospace;
   --espaco: 16px;
   --altura-rodape: 44px;
+  --largura-conteudo: 1320px;
   font-family: var(--fonte-texto);
   /* A Playfair Display SC desenha "fi" e "fl" como ligaduras minúsculas; desligo para o versalete ficar uniforme */
   font-variant-ligatures: no-common-ligatures;
@@ -118,7 +119,7 @@ h2 {
 }
 
 .cabecalho__sistema {
-  max-width: 1240px;
+  max-width: var(--largura-conteudo);
   margin: 0 auto;
   padding: calc(var(--espaco) * 1.25) var(--espaco) 0;
   display: flex;
@@ -138,7 +139,7 @@ h2 {
 
 /* Layout */
 .conteudo {
-  max-width: 1240px;
+  max-width: var(--largura-conteudo);
   margin: 0 auto;
   padding: calc(var(--espaco) * 1.25) var(--espaco);
   display: grid;
@@ -636,7 +637,7 @@ h2 {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 4px 24px;
-  padding: 8px max(var(--espaco), calc((100% - 1240px) / 2 + var(--espaco)));
+  padding: 8px max(var(--espaco), calc((100% - var(--largura-conteudo)) / 2 + var(--espaco)));
   background: var(--marinho);
   border-top: 3px solid var(--dourado);
   color: #dbe3ee;
