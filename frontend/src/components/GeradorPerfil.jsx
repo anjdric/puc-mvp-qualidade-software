@@ -37,7 +37,8 @@ export function GeradorPerfil({ aoGerar }) {
     <section className="cartao gerador" aria-labelledby="gerador-titulo">
       <div className="gerador__texto">
         <h2 id="gerador-titulo">
-          Gerar perfil <span className="gerador__selo">(dados de simulação)</span>
+          Gerar perfil{" "}
+          <span className="gerador__selo">(preenchimento por automação – simulação)</span>
         </h2>
         <p>
           Escolha a tendência e o formulário é preenchido com um cliente real do conjunto de teste,

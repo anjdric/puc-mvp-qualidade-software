@@ -396,7 +396,7 @@ Para apontar para outra API, copie `.env.example` para `.env.local` e ajuste `VI
   - 📄 **InfoCampo.jsx**: ícone ⓘ com a explicação do campo (mouse ou teclado).
   - 📄 **ResultadoAnalise.jsx**: resultado da última análise, com a confiança.
   - 📄 **ModalResultado.jsx**: janela centralizada que aparece ao fim da análise, verde para baixo risco e vermelha para alto risco, com o primeiro nome, a confiança e uma mensagem. Fecha pelo botão, pela tecla Esc ou com um clique fora.
-  - 📄 **GeradorPerfil.jsx**: faixa "Gerar perfil (dados de simulação)", que preenche o formulário com um cliente real do conjunto de teste: bom pagador, mau pagador ou misto (50% para cada lado).
+  - 📄 **GeradorPerfil.jsx**: faixa "Gerar perfil (preenchimento por automação – simulação)", que preenche o formulário com um cliente real do conjunto de teste: bom pagador, mau pagador ou misto (50% para cada lado).
   - 📄 **PainelModelo.jsx**: modelo em uso e suas métricas.
   - 📄 **TabelaConversao.jsx**: valores de referência em DM e o equivalente em reais.
   - 📄 **HistoricoAnalises.jsx**: tabela das análises, com remoção.
