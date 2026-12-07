@@ -12,7 +12,7 @@ O enunciado pede um vídeo de no máximo 3 minutos mostrando a aplicação rodan
 
 ## Clientes de exemplo
 
-Os campos não citados ficam com o valor que a tela já traz.
+No vídeo, uso os botões de **Gerar perfil**. Se preferir preencher à mão, use estes clientes; os campos não citados ficam com o valor que a tela já traz.
 
 - **Ana Souza (alto risco, cerca de 92%):** Negócios, 12000 DM, 48 meses, parcela 4, saldo Negativo, histórico "Teve atrasos no passado", outros parcelamentos "Em banco", Sem patrimônio, 22 anos, emprego "Menos de 1 ano", moradia Aluguel.
 - **Carlos Lima (baixo risco, cerca de 97%):** 2500 DM, 12 meses, "Não tem conta", poupança "Acima de 1.000 DM", histórico "Conta crítica", patrimônio Imóvel, 45 anos, emprego "7 anos ou mais".
@@ -51,9 +51,9 @@ Os campos não citados ficam com o valor que a tela já traz.
 
 ### 6. Aplicação rodando (1:42 a 2:12)
 
-**Tela:** front-end em http://localhost:5173. Preencher a Ana Souza e clicar em **Analisar risco**; depois o Carlos Lima. Terminar com dois segundos no Swagger, em http://localhost:5000/openapi/swagger.
+**Tela:** front-end em http://localhost:5173. Em **Gerar perfil**, clicar em **Mau pagador** e depois em **Analisar risco**; fechar a janela do resultado. Repetir com **Bom pagador**. Terminar com dois segundos no Swagger, em http://localhost:5000/openapi/swagger.
 
-> Agora a aplicação. No front-end em React, preencho um cliente: vinte e dois anos, saldo negativo, atrasos no passado, doze mil marcos em quarenta e oito meses. A API em Flask passa os dados para o modelo, que responde alto risco. Outro cliente, com imóvel, poupança e prazo curto, sai como baixo risco.
+> Agora a aplicação. Para agilizar o teste, criei cenários de preenchimento automático com clientes reais da base de teste: bom, mau ou misto. Escolho um mau pagador e analiso: a API em Flask passa os dados para o modelo, e o resultado aparece numa janela, alto risco. Com um bom pagador, sai baixo risco.
 
 ### 7. Como um modelo novo entra na aplicação (2:12 a 2:55)
 
