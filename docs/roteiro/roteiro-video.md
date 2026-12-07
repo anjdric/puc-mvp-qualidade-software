@@ -1,92 +1,71 @@
 # Roteiro do vídeo (até 3 minutos)
 
-O enunciado pede um vídeo de no máximo 3 minutos mostrando a aplicação rodando e chamando o modelo. São sete blocos. A fala de cada bloco cabe no tempo indicado num ritmo de conversa, sem pressa.
+O enunciado pede um vídeo de no máximo 3 minutos mostrando a aplicação rodando e chamando o modelo, avaliado por qualidade, completude, objetividade e clareza (2 pontos). O roteiro cobre também o que pesa no resto da nota: o processo de criação do modelo, a análise dos resultados, a integração com a aplicação e o teste automatizado.
 
 ## Antes de gravar
 
 - Back-end rodando (`flask run`) e front-end rodando (`npm run dev`).
 - Banco limpo: com a API parada, apague `backend/instance/analises.sqlite3` e suba de novo.
-- Abas abertas, nesta ordem: README no GitHub, notebook no Colab (já executado), front-end em http://localhost:5173 e Swagger em http://localhost:5000/openapi/swagger.
-- Terminal aberto na pasta `backend`, com o venv ativado, pronto para `python -m pytest -v`.
-- Notificações do Windows desligadas e zoom do navegador em 100%.
+- Abas abertas, nesta ordem: README no GitHub, notebook no Colab (já executado, com o sumário lateral aberto para pular entre as seções), ADR-009 no GitHub, front-end e Swagger.
+- Terminal na pasta `backend`, com o venv ativo, pronto para `python -m pytest -v`.
+- Notificações desligadas e zoom do navegador em 100%.
 
 ## Clientes de exemplo
 
-Os dois perfis abaixo foram testados no modelo. Os campos que não aparecem na tabela ficam com o valor que a tela já traz.
+Os campos não citados ficam com o valor que a tela já traz.
 
-| Campo | Ana Souza (alto risco) | Carlos Lima (baixo risco) |
-|---|---|---|
-| Finalidade | Negócios | (padrão) |
-| Valor do crédito (DM) | 12000 | 2500 |
-| Prazo (meses) | 48 | 12 |
-| Peso da parcela na renda | 4 | (padrão) |
-| Saldo em conta corrente | Negativo | Não tem conta |
-| Poupança e aplicações | (padrão) | Acima de 1.000 DM |
-| Histórico de crédito | Teve atrasos no passado | Conta crítica |
-| Outros parcelamentos | Em banco | (padrão) |
-| Principal patrimônio | Sem patrimônio | Imóvel |
-| Idade | 22 | 45 |
-| Tempo no emprego atual | Menos de 1 ano | 7 anos ou mais |
-| Moradia | Aluguel | (padrão) |
-| **Resultado esperado** | **Alto risco, cerca de 92%** | **Baixo risco, cerca de 97%** |
+- **Ana Souza (alto risco, cerca de 92%):** Negócios, 12000 DM, 48 meses, parcela 4, saldo Negativo, histórico "Teve atrasos no passado", outros parcelamentos "Em banco", Sem patrimônio, 22 anos, emprego "Menos de 1 ano", moradia Aluguel.
+- **Carlos Lima (baixo risco, cerca de 97%):** 2500 DM, 12 meses, "Não tem conta", poupança "Acima de 1.000 DM", histórico "Conta crítica", patrimônio Imóvel, 45 anos, emprego "7 anos ou mais".
 
 ## Roteiro
 
-### 1. Abertura (0:00 a 0:15)
+### 1. Abertura (0:00 a 0:12)
 
 **Tela:** README no GitHub, no topo, com o banner.
 
-> Olá, eu sou o Paulo Cesar Luna. Este é o meu MVP da sprint de Qualidade de Software, Segurança e Sistemas Inteligentes: um sistema que classifica o risco de crédito de um cliente usando machine learning.
+> Olá, eu sou o Paulo Cesar Luna. Este é o meu MVP da sprint de Qualidade de Software, Segurança e Sistemas Inteligentes: um sistema que classifica o risco de crédito de um cliente com machine learning.
 
-### 2. O problema e os dados (0:15 a 0:35)
+### 2. A base desbalanceada e as métricas (0:12 a 0:45)
 
-**Tela:** notebook no Colab, seção 1 (história de usuário) e depois o gráfico de distribuição das classes.
+**Tela:** notebook no Colab, seção **2.6 Gráfico: distribuição das classes (70% bons e 30% maus)**.
 
-> O problema é ajudar o analista a decidir se aprova um crédito. Usei o German Credit, da UCI: mil clientes de um banco alemão, cada um marcado como bom ou mau pagador. A base é desbalanceada, setenta por cento de bons, então a acurácia simples engana. Por isso avalio pela acurácia balanceada e pelo recall de cada classe.
+> Usei o German Credit, da UCI: mil clientes de um banco alemão, marcados como bom ou mau pagador. O primeiro ponto é que a base é desbalanceada: setenta por cento são bons pagadores e trinta por cento, maus. Um modelo que aprova todo mundo já acerta setenta por cento sem aprender nada, então a acurácia comum não serve para defender o modelo. Eu uso a acurácia balanceada, que dá o mesmo peso às duas classes, e olho o recall de cada uma: quantos maus pagadores o modelo pega e quantos bons ele aprova. Deixar passar um mau pagador é o erro mais caro para o banco.
 
-### 3. Treinamento e escolha do modelo (0:35 a 1:15)
+### 3. Critérios de aceitação como decisão de arquitetura (0:45 a 1:10)
 
-**Tela:** rolar o notebook pelas seções 4 a 8. Parar no gráfico de critérios de aceitação e depois na matriz de confusão do SVM.
+**Tela:** notebook, seções **1.1 História de usuário** e **1.2 Critérios de aceitação (BDD)**. Depois, no GitHub, o arquivo `docs/architecture/ADR-009-teste-de-desempenho.md`.
 
-> No notebook, carrego os dados por URL, separo oitenta por cento para treino e vinte para teste, de forma estratificada, e monto pipelines com padronização ou normalização. Comparo KNN, Árvore de Classificação, Naive Bayes e SVM com validação cruzada de dez partições e otimizo os hiperparâmetros com grid search.
->
-> Antes de treinar, defini critérios de aceitação: pegar pelo menos setenta por cento dos maus pagadores, aprovar pelo menos sessenta e cinco por cento dos bons e ter acurácia balanceada de no mínimo setenta por cento. Só o SVM atendeu os três. No teste, ele identificou oitenta por cento dos maus pagadores e aprovou setenta e um por cento dos bons. Exporto o modelo com joblib, junto com um arquivo de metadados com as métricas e o hash do arquivo.
+> Essas métricas viraram uma decisão de arquitetura. Escrevi a história de usuário com critérios de aceitação: pegar pelo menos setenta por cento dos maus pagadores, aprovar pelo menos sessenta e cinco por cento dos bons e ter acurácia balanceada de no mínimo setenta por cento. Esses mesmos números são os limites de um teste automatizado no back-end, que funciona como um portão: modelo que não atinge os critérios não entra na aplicação.
 
-### 4. Segurança (1:15 a 1:35)
+### 4. Treinamento e escolha do modelo (1:10 a 1:50)
 
-**Tela:** tabela de atributos removidos na seção 3 do notebook.
+**Tela:** notebook, nesta ordem: **4. Separação entre treino e teste (holdout)**, **5. Transformação dos dados**, **6.1 Gráfico: linha de base dos quatro algoritmos**, **7.1 Busca em grade (GridSearchCV)**, **8.1 Métricas de todos os modelos no teste** (a linha do KNN mostra a acurácia de 0,78 com recall de mau pagador baixo), **8.2 Quais modelos atendem os critérios de aceitação (US01)** e **8.3 Modelo escolhido, relatório e matriz de confusão**.
 
-> Tirei três atributos do modelo. Sexo e estado civil, porque são condições pessoais e não medem a capacidade de pagar. Nacionalidade, porque indica origem e não comportamento financeiro. E telefone, porque não tem relação com o risco. Na aplicação, o nome do cliente nunca é gravado: a API guarda só as iniciais e um pseudônimo.
+> No treino, separo oitenta por cento dos dados para treino e vinte para teste, estratificado, mantendo o setenta-trinta nos dois. Monto pipelines com padronização ou normalização e comparo KNN, Árvore de Classificação, Naive Bayes e SVM, com validação cruzada de dez partições e grid search nos hiperparâmetros. Repare que o KNN tem a maior acurácia, setenta e oito por cento, mas deixa passar mais da metade dos maus pagadores. O único que atendeu os três critérios foi o SVM: acurácia balanceada de setenta e seis por cento, oitenta por cento dos maus identificados e setenta e um por cento dos bons aprovados.
 
-### 5. Aplicação rodando (1:35 a 2:25)
+### 5. Segurança (1:50 a 2:02)
 
-**Tela:** front-end em http://localhost:5173.
+**Tela:** notebook, seção **3. Preparação dos dados e minimização (segurança)**, na tabela de atributos removidos.
 
-> Esta é a aplicação. O front-end é React e o back-end é uma API Flask com o modelo embarcado. Cada campo tem um ícone de ajuda explicando o que significa. Como o dataset é alemão, os valores estão em marcos, e a tabela do lado dá uma noção em reais.
+> Também tirei do modelo sexo e estado civil, nacionalidade e telefone, que não medem a capacidade de pagar, e a API não grava o nome do cliente, só as iniciais e um pseudônimo.
 
-**Ação:** preencher a Ana Souza e clicar em **Analisar risco**.
+### 6. Aplicação rodando (2:02 a 2:40)
 
-> A Ana tem vinte e dois anos, saldo negativo, já atrasou pagamentos e quer doze mil marcos em quarenta e oito meses. O modelo classifica como alto risco.
+**Tela:** Front-end em http://localhost:5173. Preencher a Ana Souza e analisar; depois o Carlos Lima; terminar com dois segundos no Swagger.
 
-**Ação:** preencher o Carlos Lima e analisar. Descer até o histórico.
+> Na aplicação, o back-end em Flask carrega o arquivo do modelo exportado pelo notebook e confere o hash antes de usar. No front-end em React, preencho um cliente: vinte e dois anos, saldo negativo, atrasos no passado, doze mil marcos em quarenta e oito meses. O modelo responde alto risco. Outro cliente, com imóvel, poupança e prazo curto, sai como baixo risco. A API está documentada no Swagger.
 
-> Já o Carlos, com quarenta e cinco anos, imóvel e poupança, sai como baixo risco. As duas análises ficam no histórico, gravadas no SQLite só com as iniciais.
+### 7. O teste automatizado em ação (2:40 a 2:55)
 
-**Tela:** Swagger, por dois ou três segundos.
+**Tela:** Terminal na pasta backend, rodando `python -m pytest -v`.
 
-> A API é documentada no Swagger, com as rotas, os exemplos e os erros de cada uma.
+> Por fim, o portão funcionando. O PyTest carrega o modelo, roda nos duzentos clientes de teste, que ele nunca viu, e confere os três critérios. Se eu colocar um modelo pior no lugar, o teste falha e ele não chega à aplicação.
 
-### 6. Teste automatizado do modelo (2:25 a 2:50)
-
-**Tela:** terminal, rodar `python -m pytest -v`.
-
-> Por fim, o teste com PyTest. Ele carrega o modelo exportado, roda nos dados de teste e confere os mesmos três critérios. Se alguém treinar um modelo pior e colocar no lugar, o teste falha e esse modelo não vai para a aplicação.
-
-### 7. Fechamento (2:50 a 3:00)
+### 8. Fechamento (2:55 a 3:00)
 
 **Tela:** README no GitHub.
 
-> O código, o notebook e a documentação, com as decisões de arquitetura, estão neste repositório. Obrigado.
+> O código, o notebook e a documentação estão no repositório. Obrigado.
 
 ## Depois de gravar
 
